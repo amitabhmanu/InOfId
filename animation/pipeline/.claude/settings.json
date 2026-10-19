@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/*)",
+      "Bash(node *)",
+      "Read",
+      "Glob",
+      "Write(work/**)",
+      "Edit(work/**)",
+      "Task"
+    ]
+  }
+}

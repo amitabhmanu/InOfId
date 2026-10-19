@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>The Institute of Idiosyncrasies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+    <style>
+      /* Layout: a ruled exam notebook (blackboard after dark). One strip at a time on a paper sheet, a big hand-lettered
+         strip number, and a register of all strips underneath. */
+      :root {
+        --page: #f8f7f2; --ink: #1c1f24; --muted: #5b6270; --rule: #d6e0ec; --margin: #c9473d;
+        --sheet: #ffffff; --sheet-edge: #d9d6cc; --shadow: rgba(28, 31, 36, .10); --chip: #eef2f7;
+        --hand: "Architects Daughter", "Comic Neue", "Segoe Print", cursive;
+        --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --page: #1e2521; --ink: #e8ebe5; --muted: #a2aba3; --rule: rgba(232, 235, 229, .07); --margin: #e7826f;
+          --sheet: #fbfaf6; --sheet-edge: #3b443e; --shadow: rgba(0, 0, 0, .35); --chip: #2a332e; color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --page: #1e2521; --ink: #e8ebe5; --muted: #a2aba3; --rule: rgba(232, 235, 229, .07); --margin: #e7826f;
+        --sheet: #fbfaf6; --sheet-edge: #3b443e; --shadow: rgba(0, 0, 0, .35); --chip: #2a332e; color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); background: var(--page); }
+      body {
+        margin: 0; padding-inline: max(16px, 3vw); color: var(--ink); font: 400 15px/1.55 var(--mono);
+        background-color: var(--page);
+        background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+      }
+      .wrap { width: min(1180px, 100%); margin-inline: auto; display: grid; gap: 1.75rem; padding-block: 1.75rem 2.5rem; }
+
+      .masthead { display: grid; gap: .35rem; padding-left: 1.25rem; border-left: 2px solid var(--margin); }
+      .eyebrow { margin: 0; color: var(--muted); font: 500 .72rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 0; font: 400 clamp(2rem, 5.2vw, 3.6rem)/1.02 var(--hand); letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; cursor: default; }
+      .subtitle { margin: 0; max-width: 60ch; color: var(--muted); font-size: .92rem; }
+
+      .reader { display: grid; gap: .9rem; }
+      .reader-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.5rem; }
+      .now { display: flex; align-items: baseline; gap: .9rem; min-width: 0; }
+      .now-num { font: 400 clamp(2.6rem, 6vw, 4rem)/.9 var(--hand); color: var(--margin); font-variant-numeric: tabular-nums; }
+      .now-num small { color: var(--muted); font: 500 .8rem/1 var(--mono); letter-spacing: .08em; margin-left: .25rem; }
+      .now-title { margin: 0; min-width: 0; font: 400 clamp(1.2rem, 2.4vw, 1.6rem)/1.15 var(--hand); text-wrap: balance; }
+
+      .archive-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
+      .archive-controls button, .jump select {
+        min-height: 2.4rem; padding: .5rem .85rem; border: 1.5px solid var(--ink); border-radius: 2px; color: var(--ink);
+        background: transparent; cursor: pointer; font: 600 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+      }
+      .jump select { max-width: 15rem; background: var(--page); text-transform: none; letter-spacing: 0; font-weight: 500; }
+      .archive-controls button:hover:not(:disabled) { color: var(--page); background: var(--ink); }
+      .archive-controls button:disabled { cursor: not-allowed; opacity: .3; }
+      button:focus-visible, select:focus-visible, .register a:focus-visible { outline: 2px solid var(--margin); outline-offset: 2px; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+      .archive { display: grid; grid-auto-columns: 100%; grid-auto-flow: column; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
+        scrollbar-width: none; padding: 4px; scroll-padding-inline: 4px; scroll-snap-type: inline mandatory; }
+      .archive::-webkit-scrollbar { display: none; }
+      .archive:focus-visible { outline: 2px dashed var(--margin); outline-offset: 6px; }
+      figure { margin: 0; padding: clamp(.4rem, 1.2vw, .9rem); background: var(--sheet); border: 1px solid var(--sheet-edge);
+        box-shadow: 0 1px 0 var(--sheet-edge), 0 14px 30px -18px var(--shadow); scroll-snap-align: start; }
+      img { display: block; width: 100%; max-width: 100%; height: auto; }
+      figcaption { padding: .6rem .2rem 0; color: #5b6270; font: 500 .7rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+
+      .hint { margin: 0; color: var(--muted); font-size: .78rem; }
+
+      .register { display: grid; gap: .5rem; }
+      .register h2, .about h2 { margin: 0; color: var(--muted); font: 600 .72rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+      .register ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: .4rem; }
+      .register a { display: grid; place-items: center; height: 2.6rem; border: 1px solid var(--sheet-edge); border-radius: 2px; color: var(--ink);
+        background: var(--chip); text-decoration: none; font: 400 1.15rem/1 var(--hand); font-variant-numeric: tabular-nums; }
+      .register a:hover { border-color: var(--ink); }
+      .register a[aria-current="true"] { color: var(--margin); background: transparent; border-color: var(--margin); border-width: 2px; border-radius: 50%; }
+
+      .about { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: .5rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--sheet-edge); }
+      .about p { margin: 0; max-width: 62ch; }
+      footer { padding-block: 1.25rem 2rem; color: var(--muted); font-size: .75rem; letter-spacing: .06em; }
+      @media (max-width: 650px) {
+        .about { grid-template-columns: 1fr; }
+        .reader-head { align-items: start; }
+        .archive-controls { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .archive-controls .jump, .archive-controls .anim-sound { grid-column: 1 / -1; }
+        .jump select { width: 100%; max-width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) { .archive { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="eyebrow">A campus comic · <span id="count">21</span> strips</p>
+        <h1>The Institute of Idiosyncrasies</h1>
+        <p class="subtitle">Exams, hostels, procrastination, and the strange logic of student life. Each strip comes alive when you land on it.</p>
+      </header>
+      <main class="reader" aria-labelledby="now-title">
+        <div class="reader-head">
+          <div class="now" aria-live="polite">
+            <span class="now-num" id="now-num">01<small>/ 21</small></span>
+            <h2 class="now-title" id="now-title">The classes are still on</h2>
+          </div>
+          <div class="archive-controls" aria-label="Comic strip navigation">
+            <label class="jump"><span class="visually-hidden">Go to strip</span><select id="jump" aria-label="Go to strip"></select></label>
+            <button type="button" data-direction="previous" disabled>← Previous</button>
+            <button type="button" data-direction="next">Next →</button>
+          </div>
+        </div>
+        <div class="archive" tabindex="0" role="region" aria-label="Comic strips. Use the left and right arrow keys to read in sequence.">
+          <figure><img src="anim/01/start.webp" data-strip="01" alt="The Institute of Idiosyncrasies strip 1"><figcaption>01 — The classes are still on</figcaption></figure>
+          <figure><img src="corrected/02-enhanced.png" alt="The Institute of Idiosyncrasies strip 2"><figcaption>02 — East is east</figcaption></figure>
+          <figure><img src="enhanced/03-enhanced.png" alt="The Institute of Idiosyncrasies strip 3"><figcaption>03 — Contemplating nature</figcaption></figure>
+          <figure><img src="corrected/04-enhanced.png" alt="The Institute of Idiosyncrasies strip 4"><figcaption>04 — What’s mobile in this?</figcaption></figure>
+          <figure><img src="corrected/05-enhanced.png" alt="The Institute of Idiosyncrasies strip 5"><figcaption>05 — Free in your bus</figcaption></figure>
+          <figure><img src="corrected/06-enhanced.png" alt="The Institute of Idiosyncrasies strip 6"><figcaption>06 — The course of the maggu</figcaption></figure>
+          <figure><img src="corrected/07-enhanced.png" alt="The Institute of Idiosyncrasies strip 7"><figcaption>07 — Feeling wiser?</figcaption></figure>
+          <figure><img src="corrected/08-enhanced.png" alt="The Institute of Idiosyncrasies strip 8"><figcaption>08 — The usual subjects</figcaption></figure>
+          <figure><img src="enhanced/09-enhanced.png" alt="The Institute of Idiosyncrasies strip 9"><figcaption>09 — Eight hours to cram</figcaption></figure>
+          <figure><img src="corrected/10-enhanced.png" alt="The Institute of Idiosyncrasies strip 10"><figcaption>10 — The leisure notes</figcaption></figure>
+          <figure><img src="enhanced/11-enhanced.png" alt="The Institute of Idiosyncrasies strip 11"><figcaption>11 — A complete blackout</figcaption></figure>
+          <figure><img src="enhanced/12-enhanced.png" alt="The Institute of Idiosyncrasies strip 12"><figcaption>12 — Extreme measures</figcaption></figure>
+          <figure><img src="enhanced/13-enhanced.png" alt="The Institute of Idiosyncrasies strip 13"><figcaption>13 — Fresh before a test</figcaption></figure>
+          <figure><img src="corrected/14-enhanced.png" alt="The Institute of Idiosyncrasies strip 14"><figcaption>14 — Hot lazy afternoons</figcaption></figure>
+          <figure><img src="corrected/15-enhanced.png" alt="The Institute of Idiosyncrasies strip 15"><figcaption>15 — Nostalgia</figcaption></figure>
+          <figure><img src="enhanced/16-enhanced.png" alt="The Institute of Idiosyncrasies strip 16"><figcaption>16 — Days forever past</figcaption></figure>
+          <figure><img src="enhanced/17-enhanced.png" alt="The Institute of Idiosyncrasies strip 17"><figcaption>17 — The wrong subject</figcaption></figure>
+          <figure><img src="enhanced/18-enhanced.png" alt="The Institute of Idiosyncrasies strip 18"><figcaption>18 — A cricket critic</figcaption></figure>
+          <figure><img src="corrected/19-enhanced.png" alt="The Institute of Idiosyncrasies strip 19"><figcaption>19 — The pump</figcaption></figure>
+          <figure><img src="corrected/20-enhanced.png" alt="The Institute of Idiosyncrasies strip 20"><figcaption>20 — The queue</figcaption></figure>
+          <figure><img src="corrected/21-enhanced.png" alt="The Institute of Idiosyncrasies strip 21"><figcaption>21 — Statutor</figcaption></figure>
+        </div>
+        <p class="hint">Use the left and right arrow keys or the buttons to read in order. A strip plays when you land on it and again when you come back; hover it for Replay.</p>
+        <nav class="register" aria-labelledby="register-title">
+          <h2 id="register-title">All strips</h2>
+          <ol id="register"></ol>
+        </nav>
+      </main>
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p>Hand-drawn strips about academic anxieties, temporary wisdom and enduring idiosyncrasies, set among IIT Delhi hostelites.</p>
+      </section>
+      <footer>© Amitabh Manu · The Institute of Idiosyncrasies</footer>
+    </div>
+    <script>
+      const archive = document.querySelector('.archive');
+      const previousButton = document.querySelector('[data-direction="previous"]');
+      const nextButton = document.querySelector('[data-direction="next"]');
+      const jump = document.querySelector('#jump');
+      const register = document.querySelector('#register');
+      const nowNum = document.querySelector('#now-num');
+      const nowTitle = document.querySelector('#now-title');
+      const figures = [...archive.querySelectorAll('figure')];
+      const pad = (n) => String(n).padStart(2, '0');
+      const titleOf = (fig) => fig.querySelector('figcaption').textContent.replace(/^\d+\s*—\s*/, '');
+      const step = () => figures[0].getBoundingClientRect().width + 20;
+      const current = () => Math.min(figures.length - 1, Math.max(0, Math.round(archive.scrollLeft / step())));
+
+      document.querySelector('#count').textContent = figures.length;
+      const links = figures.map((fig, i) => {
+        fig.id = `strip-${pad(i + 1)}`;
+        jump.add(new Option(fig.querySelector('figcaption').textContent, String(i)));
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${pad(i + 1)}`;
+        a.textContent = pad(i + 1);
+        a.title = titleOf(fig);
+        a.addEventListener('click', (e) => { e.preventDefault(); goTo(i); });
+        li.append(a);
+        register.append(li);
+        return a;
+      });
+
+      const goTo = (i, smooth = true) => {
+        const fig = figures[i];
+        if (!fig) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        archive.scrollTo({ left: fig.offsetLeft - archive.offsetLeft, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+        history.replaceState(null, '', `#${pad(i + 1)}`);
+      };
+      const move = (direction) => goTo(current() + direction);
+
+      // Everything that names the current strip follows the scroll position.
+      let shown = -1;
+      const update = () => {
+        const i = current();
+        previousButton.disabled = archive.scrollLeft <= 1;
+        nextButton.disabled = archive.scrollLeft + archive.clientWidth >= archive.scrollWidth - 1;
+        if (i === shown) return;
+        shown = i;
+        jump.value = String(i);
+        nowNum.firstChild.textContent = pad(i + 1);
+        nowNum.querySelector('small').textContent = `/ ${figures.length}`;
+        nowTitle.textContent = titleOf(figures[i]);
+        links.forEach((a, k) => a.setAttribute('aria-current', String(k === i)));
+      };
+
+      previousButton.addEventListener('click', () => move(-1));
+      nextButton.addEventListener('click', () => move(1));
+      jump.addEventListener('change', () => goTo(+jump.value));
+      document.addEventListener('keydown', (event) => {
+        if (event.target.closest('select, input, textarea') || event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      archive.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+
+      const fromHash = parseInt(location.hash.replace(/\D/g, ''), 10);
+      if (fromHash >= 1 && fromHash <= figures.length) requestAnimationFrame(() => { goTo(fromHash - 1, false); update(); });
+      update();
+    </script>
+    <script src="anim/player.js" defer></script>
+  </body>
+</html>

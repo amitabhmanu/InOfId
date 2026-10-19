@@ -1,0 +1,175 @@
+--- ../../anim/player.js	2026-10-09 13:24:53.099206000 +0000
++++ player.js	2026-10-09 16:11:12.638650696 +0000
+@@ -7,12 +7,26 @@
+  * cut-out parts move, effects run. It ends on the full strip exactly as drawn and fades
+  * away. Strips without an animation are left untouched.
+  *
++ * Two versions of every strip: the original ink drawings (anim/, the page's own images)
++ * and the coloured ones (anim-color/, color/NN-color.webp). An "Original | Colour" switch
++ * picks one; the choice is remembered, and ?palette=color in the URL selects it too.
++ *
+  * No dependencies: Web Animations API, IntersectionObserver and Web Audio.
+  */
+ (() => {
+   'use strict';
+ 
+-  const BASE = new URL('anim/', document.currentScript ? new URL('..', document.currentScript.src) : document.baseURI);
++  const ROOT = document.currentScript ? new URL('..', document.currentScript.src) : new URL(document.baseURI);
++  const PALETTES = { original: 'anim/', color: 'anim-color/' };
++  let palette = 'original';
++  try {
++    const asked = new URLSearchParams(location.search).get('palette') || localStorage.getItem('iofi-palette');
++    if (Object.hasOwn(PALETTES, asked)) palette = asked;
++  } catch (e) { /* storage blocked */ }
++  let BASE = new URL(PALETTES[palette], ROOT);
++  const fetchManifest = () => fetch(new URL('manifest.json', BASE), { cache: 'no-cache' })
++    .then((r) => (r.ok ? r.json() : { strips: {} }))
++    .catch((err) => { console.warn('strip animations unavailable', err); return { strips: {} }; });
+   const DWELL_MS = 1000;
+   const FADE_MS = 450;
+   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+@@ -59,6 +73,11 @@
+     .anim-sound[aria-pressed="true"] { color: #151310 !important; background: #f7f1e5 !important; }
+     .anim-hint { position: absolute; z-index: 3; left: 50%; bottom: .6rem; transform: translateX(-50%); padding: .35rem .7rem;
+       background: rgba(21, 19, 16, .85); color: #fffdf8; font: 700 .7rem/1.2 Arial, sans-serif; letter-spacing: .04em; border-radius: 3px; pointer-events: none; }
++    .palette-switch { display: flex; gap: 0; }
++    .palette-switch button { flex: 1; }
++    .palette-switch button + button { margin-left: -1px; }
++    .palette-switch button[aria-pressed="true"] { color: var(--page, #fffdf8); background: var(--ink, #151310); }
++    .archive-controls .palette-switch { grid-column: 1 / -1; }
+     .anim-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+   `;
+ 
+@@ -349,6 +368,7 @@
+     const play = async (fig) => {
+       if (runs.has(fig)) return;
+       const { nn, entry, host } = fig._anim;
++      if (!entry) return;
+       fig.dataset.anim = 'loading';
+       try {
+         const run = new Run(fig, await getScript(nn, entry), host);
+@@ -388,23 +408,42 @@
+       }
+     }, { threshold: [0, 0.6, 0.9, 1] });
+ 
++    // The image a strip shows when it is not playing, in the current palette.
++    const stillFor = (a) => {
++      if (a.entry?.still) return new URL(`${a.entry.still}?v=${a.entry.version}`, BASE).href;
++      if (palette === 'color') return new URL(`color/${a.nn}-color.webp`, ROOT).href;
++      return new URL(a.img.dataset.orig, document.baseURI).href;
++    };
++    // A strip whose part walks in waits in its start pose, so playing begins without a jump.
++    const paint = (fig) => {
++      const a = fig._anim;
++      const still = stillFor(a);
++      // a strip not coloured yet falls back to its original drawing
++      a.img.onerror = palette === 'color' ? () => { a.img.onerror = null; a.img.src = new URL(a.img.dataset.orig, document.baseURI).href; } : null;
++      a.pose = null;
++      if (a.entry?.start) {
++        const srcs = { rest: a.entry.rest ? new URL(a.entry.rest, document.baseURI).href : still,
++          start: new URL(`${a.entry.start}?v=${a.entry.version}`, BASE).href };
++        new Image().src = srcs.rest;
++        a.pose = (which) => { if (a.img.src !== srcs[which]) a.img.src = srcs[which]; };
++        a.pose(fig.dataset.played && !fig._away ? 'rest' : 'start');
++      } else if (a.img.src !== still) a.img.src = still;
++    };
++
+     let any = false;
++    const figs = [];
+     for (const fig of document.querySelectorAll('figure')) {
+       const img = fig.querySelector('img');
+       const m = img && (img.dataset.strip ? [0, img.dataset.strip] : img.getAttribute('src').match(/(\d{2})-enhanced\.png/));
+-      const entry = m && manifest.strips[m[1]];
++      if (!m) continue;
++      const nn = m[1];
++      img.dataset.orig = img.dataset.orig || img.getAttribute('src');
++      const entry = manifest.strips[nn] || null;
++      fig._anim = { nn, entry, img, pose: null };
++      figs.push(fig);
++      paint(fig);
+       if (!entry) continue;
+       any = true;
+-      const nn = m[1];
+-      if (entry.still) img.src = new URL(`${entry.still}?v=${entry.version}`, BASE).href;
+-      // A strip whose part walks in waits in its start pose, so playing begins without a jump.
+-      let pose = null;
+-      if (entry.start) {
+-        const srcs = { rest: entry.rest ? new URL(entry.rest, document.baseURI).href : img.src, start: new URL(`${entry.start}?v=${entry.version}`, BASE).href };
+-        new Image().src = srcs.rest;
+-        pose = (which) => { if (img.src !== srcs[which]) img.src = srcs[which]; };
+-        pose('start');
+-      }
+       const host = document.createElement('div');
+       host.className = 'anim-host';
+       img.replaceWith(host);
+@@ -414,14 +453,49 @@
+       btn.className = 'anim-btn';
+       btn.textContent = 'Replay';
+       btn.setAttribute('aria-label', `Replay strip ${Number(nn)} animation`);
+-      btn.addEventListener('click', () => { stop(fig); pose?.('start'); play(fig); });
++      btn.addEventListener('click', () => { stop(fig); fig._anim.pose?.('start'); play(fig); });
+       host.append(btn);
++      fig._anim.host = host;
+       fig.dataset.strip = nn;
+       fig.dataset.anim = 'idle';
+-      fig._anim = { nn, entry, host, pose };
+       io.observe(fig);
+     }
+ 
++    // Original | Colour: swaps every strip's image and the animations that play over it.
++    const controls = document.querySelector('.archive-controls');
++    const choice = document.createElement('div');
++    choice.className = 'palette-switch';
++    choice.setAttribute('role', 'group');
++    choice.setAttribute('aria-label', 'Strip version');
++    const choose = {};
++    for (const [p, label] of [['original', 'Original'], ['color', 'Colour']]) {
++      const b = document.createElement('button');
++      b.type = 'button';
++      b.textContent = label;
++      b.addEventListener('click', () => setPalette(p));
++      choose[p] = b;
++      choice.append(b);
++    }
++    const markChoice = () => Object.entries(choose).forEach(([p, b]) => b.setAttribute('aria-pressed', String(p === palette)));
++    markChoice();
++    const setPalette = async (p) => {
++      if (p === palette) return;
++      palette = p;
++      try { localStorage.setItem('iofi-palette', p); } catch (e) { /* storage blocked */ }
++      markChoice();
++      BASE = new URL(PALETTES[p], ROOT);
++      scripts.clear();
++      [...runs.keys()].forEach((fig) => runs.get(fig).finish(fig.dataset.played ? 'done' : 'idle'));
++      const m = await fetchManifest();
++      if (palette !== p) return; // switched again while loading
++      for (const fig of figs) {
++        fig._anim.entry = (fig._anim.host && m.strips[fig._anim.nn]) || null;
++        paint(fig);
++      }
++    };
++    if (controls) controls.append(choice);
++    else { Object.assign(choice.style, { position: 'fixed', left: '1rem', bottom: '1rem', zIndex: 10 }); document.body.append(choice); }
++
+     if (any) {
+       const sound = document.createElement('button');
+       sound.type = 'button';
+@@ -439,16 +513,12 @@
+         if (soundOn) unlockAudio();
+         else runs.forEach((r) => r.audios.forEach((a) => { try { a.stop(); } catch (e) { /* already ended */ } }));
+       });
+-      const controls = document.querySelector('.archive-controls');
+       if (controls) controls.prepend(sound);
+       else Object.assign(sound.style, { position: 'fixed', right: '1rem', bottom: '1rem', zIndex: 10 });
+       if (!controls) document.body.append(sound);
+     }
+-    window.stripAnimations = { play: (nn) => { const f = document.querySelector(`figure[data-strip="${nn}"]`); if (f) { stop(f); play(f); } } };
++    window.stripAnimations = { setPalette, get palette() { return palette; }, play: (nn) => { const f = document.querySelector(`figure[data-strip="${nn}"]`); if (f) { stop(f); play(f); } } };
+   }
+ 
+-  fetch(new URL('manifest.json', BASE), { cache: 'no-cache' })
+-    .then((r) => (r.ok ? r.json() : { strips: {} }))
+-    .then(setup)
+-    .catch((err) => console.warn('strip animations unavailable', err));
++  fetchManifest().then(setup);
+ })();

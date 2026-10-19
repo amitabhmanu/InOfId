@@ -1,0 +1,402 @@
+{
+  "strip": "17",
+  "gestures": [
+    {
+      "layer": "mover-specs-hand",
+      "motion": "wave",
+      "amount": 9,
+      "at": 3.93,
+      "dur": 2.322
+    }
+  ],
+  "version": "20261007174550",
+  "size": [
+    2170,
+    725
+  ],
+  "panels": [
+    [
+      46,
+      77,
+      739,
+      642
+    ],
+    [
+      762,
+      77,
+      1465,
+      641
+    ],
+    [
+      1485,
+      77,
+      2132,
+      641
+    ]
+  ],
+  "layers": [
+    {
+      "id": "plate",
+      "kind": "plate",
+      "src": "plate.webp"
+    },
+    {
+      "id": "text-b1",
+      "kind": "text",
+      "src": "text-b1.webp"
+    },
+    {
+      "id": "text-b2",
+      "kind": "text",
+      "src": "text-b2.webp"
+    },
+    {
+      "id": "text-b3",
+      "kind": "text",
+      "src": "text-b3.webp"
+    },
+    {
+      "id": "mover-curly-head",
+      "kind": "mover",
+      "src": "mover-curly-head.webp",
+      "origin": [
+        600,
+        425
+      ],
+      "role": "head"
+    },
+    {
+      "id": "mover-curly-mouth",
+      "kind": "mover",
+      "src": "mover-curly-mouth.webp",
+      "origin": [
+        597.5,
+        366
+      ],
+      "role": "mouth",
+      "parent": "mover-curly-head"
+    },
+    {
+      "id": "mover-specs-head",
+      "kind": "mover",
+      "src": "mover-specs-head.webp",
+      "origin": [
+        1560,
+        350
+      ],
+      "role": "head"
+    },
+    {
+      "id": "mover-specs-mouth",
+      "kind": "mover",
+      "src": "mover-specs-mouth.webp",
+      "origin": [
+        1584.5,
+        312
+      ],
+      "role": "mouth",
+      "parent": "mover-specs-head"
+    },
+    {
+      "id": "mover-specs-hand",
+      "kind": "mover",
+      "src": "mover-specs-hand.webp",
+      "origin": [
+        1158,
+        330
+      ],
+      "role": "hand"
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.0,
+      "camera": {
+        "panel": 0,
+        "zoom": 1.2,
+        "focus": [
+          500,
+          300
+        ],
+        "dur": 0.8,
+        "box": [
+          46,
+          77,
+          739,
+          642
+        ]
+      }
+    },
+    {
+      "at": 0.8,
+      "say": {
+        "bubble": "b1",
+        "layer": "text-b1",
+        "who": "curly",
+        "text": "You forgot the way to the examination hall?",
+        "dur": 1.98,
+        "lines": [
+          {
+            "y0": 110,
+            "y1": 146,
+            "x0": 172,
+            "x1": 694
+          },
+          {
+            "y0": 146,
+            "y1": 187,
+            "x0": 180,
+            "x1": 673
+          }
+        ],
+        "audio": "b1.ogg",
+        "audio_alt": "b1.mp3",
+        "env": [
+          0.06,
+          0.14,
+          0.12,
+          0.13,
+          0.36,
+          0.6,
+          0.56,
+          0.56,
+          0.82,
+          0.75,
+          0.34,
+          0.25,
+          0.4,
+          0.5,
+          0.75,
+          0.97,
+          0.82,
+          0.49,
+          0.35,
+          0.39,
+          0.43,
+          0.35,
+          0.2,
+          0.31,
+          0.56,
+          0.54,
+          0.41,
+          0.4,
+          0.35,
+          0.21,
+          0.15,
+          0.21,
+          0.25,
+          0.29,
+          0.43,
+          0.51,
+          0.41,
+          0.22,
+          0.08
+        ],
+        "talk": {
+          "head": "mover-curly-head",
+          "mouth": "mover-curly-mouth"
+        }
+      }
+    },
+    {
+      "at": 3.13,
+      "camera": {
+        "panel": 1,
+        "zoom": 1.2,
+        "dur": 0.8,
+        "box": [
+          762,
+          77,
+          1465,
+          641
+        ]
+      }
+    },
+    {
+      "at": 3.93,
+      "say": {
+        "bubble": "b2",
+        "layer": "text-b2",
+        "who": "specs",
+        "text": "It's just as well I did too...",
+        "dur": 2.322,
+        "lines": [
+          {
+            "y0": 96,
+            "y1": 134,
+            "x0": 1037,
+            "x1": 1398
+          },
+          {
+            "y0": 134,
+            "y1": 173,
+            "x0": 1047,
+            "x1": 1299
+          }
+        ],
+        "audio": "b2.ogg",
+        "audio_alt": "b2.mp3",
+        "env": [
+          0.26,
+          0.66,
+          0.57,
+          0.17,
+          0.02,
+          0.04,
+          0.09,
+          0.11,
+          0.19,
+          0.54,
+          0.84,
+          0.7,
+          0.3,
+          0.06,
+          0.16,
+          0.44,
+          0.47,
+          0.27,
+          0.19,
+          0.42,
+          0.79,
+          0.83,
+          0.6,
+          0.38,
+          0.18,
+          0.05,
+          0.01,
+          0.0,
+          0.12,
+          0.41,
+          0.6,
+          0.49,
+          0.24,
+          0.32,
+          0.57,
+          0.4,
+          0.1,
+          0.01,
+          0.07,
+          0.37,
+          0.71,
+          0.68,
+          0.41,
+          0.19,
+          0.08,
+          0.03
+        ]
+      }
+    },
+    {
+      "at": 6.602,
+      "camera": {
+        "panel": 2,
+        "zoom": 1.2,
+        "dur": 0.8,
+        "box": [
+          1485,
+          77,
+          2132,
+          641
+        ]
+      }
+    },
+    {
+      "at": 7.402,
+      "say": {
+        "bubble": "b3",
+        "layer": "text-b3",
+        "who": "specs",
+        "text": "...because I had studied up the wrong subject!",
+        "dur": 2.766,
+        "lines": [
+          {
+            "y0": 101,
+            "y1": 136,
+            "x0": 1567,
+            "x1": 2103
+          },
+          {
+            "y0": 136,
+            "y1": 176,
+            "x0": 1568,
+            "x1": 2031
+          }
+        ],
+        "audio": "b3.ogg",
+        "audio_alt": "b3.mp3",
+        "env": [
+          0.05,
+          0.24,
+          0.61,
+          0.67,
+          0.48,
+          0.66,
+          0.94,
+          0.92,
+          0.68,
+          0.35,
+          0.13,
+          0.03,
+          0.0,
+          0.0,
+          0.06,
+          0.28,
+          0.61,
+          0.78,
+          0.74,
+          0.69,
+          0.75,
+          0.76,
+          0.55,
+          0.22,
+          0.05,
+          0.02,
+          0.23,
+          0.67,
+          0.82,
+          0.77,
+          0.85,
+          0.88,
+          0.89,
+          0.76,
+          0.35,
+          0.21,
+          0.46,
+          0.62,
+          0.71,
+          0.83,
+          0.83,
+          0.71,
+          0.46,
+          0.26,
+          0.44,
+          0.54,
+          0.25,
+          0.08,
+          0.15,
+          0.15,
+          0.07,
+          0.01,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "talk": {
+          "head": "mover-specs-head",
+          "mouth": "mover-specs-mouth"
+        }
+      }
+    },
+    {
+      "at": 10.918,
+      "camera": {
+        "full": true,
+        "dur": 0.8
+      }
+    }
+  ],
+  "duration": 12.72,
+  "voice_engine": [
+    "files"
+  ]
+}

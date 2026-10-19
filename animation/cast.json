@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "note": "One entry per speaker in dialogue.json. 'parler' is the designed voice (Indic Parler-TTS): a named Indian speaker chosen by audition (voicegen/auditions.json), with a fixed seed so it is identical across strips. 'espeak' is the offline fallback used when Hugging Face is unreachable.",
+  "characters": {
+    "specs": {
+      "look": "tall, big square glasses, swept-up quiff, collared shirt",
+      "from": "Lucknow",
+      "parler": {
+        "speaker": "Aman",
+        "seed": 1101,
+        "description": "Aman's voice is calm, deep and low-pitched. He speaks English with a North Indian Hindi accent, at a slow, measured pace, slightly expressive and mock-heroic. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m1",
+        "pitch": 38,
+        "range": 70,
+        "rate": 150
+      }
+    },
+    "curly": {
+      "look": "round face, mop of curly hair, no glasses, wide eyes",
+      "from": "Kolkata",
+      "parler": {
+        "speaker": "Arjun",
+        "seed": 1202,
+        "description": "Arjun's voice is bright and high-pitched. He speaks English with a strong Bengali accent, fast and very expressive, sounding astonished and incredulous. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m3",
+        "pitch": 68,
+        "range": 90,
+        "rate": 185
+      }
+    },
+    "spike": {
+      "look": "shorter, spiky crew cut, sleeveless vest, often a backpack",
+      "from": "Chennai",
+      "parler": {
+        "speaker": "Prakash",
+        "seed": 1303,
+        "description": "Prakash speaks English with a South Indian accent in a dry, flat, monotone voice, at a slow, unhurried pace, completely deadpan. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m7",
+        "pitch": 45,
+        "range": 15,
+        "rate": 150
+      }
+    },
+    "senior": {
+      "look": "older student who pranks juniors",
+      "from": "Delhi",
+      "parler": {
+        "speaker": "Karan",
+        "seed": 1404,
+        "description": "Karan's voice is smooth and moderate in pitch. He speaks English with a Delhi Hindi accent, at a moderate pace, slightly expressive and conspiratorial, as if sharing a secret. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m5",
+        "pitch": 50,
+        "range": 60,
+        "rate": 160
+      }
+    },
+    "maggu": {
+      "look": "unseen topper inside the room",
+      "from": "Patna",
+      "parler": {
+        "speaker": "Vikas",
+        "seed": 1505,
+        "description": "Vikas speaks English with a Bihari Hindi accent, loudly and quickly, very irritated and highly expressive, sounding slightly distant behind a door. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m2",
+        "pitch": 55,
+        "range": 80,
+        "rate": 190
+      }
+    },
+    "desk-poet": {
+      "look": "student reciting over his books",
+      "from": "Pune",
+      "parler": {
+        "speaker": "Nikhil",
+        "seed": 1606,
+        "description": "Nikhil speaks English with a Marathi accent in a sing-song, moderate-pitched voice, slowly and rhythmically, expressive like reciting a poem. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m4",
+        "pitch": 52,
+        "range": 85,
+        "rate": 140
+      }
+    },
+    "hostel-crooner": {
+      "look": "off-panel singer",
+      "from": "Ludhiana",
+      "parler": {
+        "speaker": "Divjot",
+        "seed": 1707,
+        "description": "Divjot speaks with a strong Punjabi accent in a loud, bright, high-pitched voice, fast and highly expressive, joyous like singing at a party, slightly distant. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m6",
+        "pitch": 70,
+        "range": 99,
+        "rate": 175
+      }
+    },
+    "chair-loafer": {
+      "look": "tipped back on his chair",
+      "from": "Bhopal",
+      "parler": {
+        "speaker": "Ravi",
+        "seed": 1808,
+        "description": "Ravi speaks Indian English with a Hindi accent in a soft, wistful, slightly low-pitched voice, slowly, with a sigh. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m1",
+        "pitch": 42,
+        "range": 40,
+        "rate": 135
+      }
+    },
+    "nature-lover": {
+      "look": "glasses and wavy hair",
+      "from": "Dehradun",
+      "parler": {
+        "speaker": "Aakash",
+        "seed": 1909,
+        "description": "Aakash speaks Indian English with a gentle North Indian accent in a warm, moderate-pitched voice, at a relaxed pace, dreamy and content. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m3",
+        "pitch": 50,
+        "range": 55,
+        "rate": 145
+      }
+    },
+    "lounger": {
+      "look": "feet on the desk, phone in hand",
+      "from": "Mumbai",
+      "parler": {
+        "speaker": "Sanjay",
+        "seed": 2010,
+        "description": "Sanjay speaks English with a Mumbai Marathi accent in a casual, lazy, moderate-pitched voice, quickly and offhandedly. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m5",
+        "pitch": 48,
+        "range": 45,
+        "rate": 180
+      }
+    },
+    "would-be-conductor": {
+      "look": "bus conductor",
+      "from": "Delhi",
+      "parler": {
+        "speaker": "Rakesh",
+        "seed": 2111,
+        "description": "Rakesh speaks English with a strong North Indian Hindi accent in a gruff, low-pitched, loud voice, brisk and impatient. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m7",
+        "pitch": 30,
+        "range": 50,
+        "rate": 170
+      }
+    },
+    "bus-passenger": {
+      "look": "student at the bus door",
+      "from": "Jaipur",
+      "parler": {
+        "speaker": "Yash",
+        "seed": 2212,
+        "description": "Yash speaks English with a Rajasthani Hindi accent in a hopeful, polite, moderate-pitched voice, at a moderate pace. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m2",
+        "pitch": 56,
+        "range": 65,
+        "rate": 160
+      }
+    },
+    "hostel-walker": {
+      "look": "unseen",
+      "from": "Indore",
+      "parler": {
+        "speaker": "Thoma",
+        "seed": 2313,
+        "description": "Thoma speaks Indian English in a plain, moderate-pitched voice, at a normal pace, slightly distant. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m4",
+        "pitch": 47,
+        "range": 50,
+        "rate": 165
+      }
+    },
+    "pump-customer": {
+      "look": "unseen",
+      "from": "Kanpur",
+      "parler": {
+        "speaker": "Varun",
+        "seed": 2414,
+        "description": "Varun speaks English with a strong Kanpur Hindi accent in an exasperated, slightly low-pitched voice, quickly and expressively. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m6",
+        "pitch": 40,
+        "range": 70,
+        "rate": 180
+      }
+    },
+    "queue-talker": {
+      "look": "unseen",
+      "from": "Hyderabad",
+      "parler": {
+        "speaker": "Kiran",
+        "seed": 2515,
+        "description": "Kiran speaks English with a Hyderabadi Telugu accent in a chatty, moderate-pitched voice, at a moderate pace, slightly expressive. The recording is very clear and close up, with no background noise."
+      },
+      "espeak": {
+        "voice": "hi+m3",
+        "pitch": 54,
+        "range": 60,
+        "rate": 175
+      }
+    }
+  }
+}

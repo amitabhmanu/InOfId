@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "palette": "color",
+  "strips": {
+    "01": {
+      "script": "01/script.json",
+      "duration": 6.1,
+      "version": "20261009231023",
+      "start": "01/start.webp",
+      "rest": "color/01-color.webp"
+    },
+    "02": {
+      "script": "02/script.json",
+      "duration": 20.29,
+      "version": "20261009231040",
+      "rest": "color/02-color.webp"
+    },
+    "03": {
+      "script": "03/script.json",
+      "duration": 15.05,
+      "version": "20261009231056",
+      "rest": "color/03-color.webp"
+    },
+    "04": {
+      "script": "04/script.json",
+      "duration": 13.75,
+      "version": "20261009231106",
+      "rest": "color/04-color.webp"
+    },
+    "05": {
+      "script": "05/script.json",
+      "duration": 15.18,
+      "version": "20261009231127",
+      "rest": "color/05-color.webp"
+    },
+    "06": {
+      "script": "06/script.json",
+      "duration": 20.26,
+      "version": "20261009230738",
+      "rest": "color/06-color.webp"
+    },
+    "07": {
+      "script": "07/script.json",
+      "duration": 32.5,
+      "version": "20261009230817",
+      "rest": "color/07-color.webp"
+    },
+    "08": {
+      "script": "08/script.json",
+      "duration": 10.46,
+      "version": "20261009160913",
+      "rest": "color/08-color.webp"
+    },
+    "09": {
+      "script": "09/script.json",
+      "duration": 16.91,
+      "version": "20261009230835",
+      "rest": "color/09-color.webp"
+    },
+    "10": {
+      "script": "10/script.json",
+      "duration": 20.54,
+      "version": "20261009230855",
+      "rest": "color/10-color.webp"
+    },
+    "11": {
+      "script": "11/script.json",
+      "duration": 22.95,
+      "version": "20261009160855",
+      "rest": "color/11-color.webp"
+    },
+    "12": {
+      "script": "12/script.json",
+      "duration": 25.98,
+      "version": "20261010035502",
+      "rest": "color/12-color.webp"
+    },
+    "13": {
+      "script": "13/script.json",
+      "duration": 14.0,
+      "version": "20261010035521",
+      "rest": "color/13-color.webp"
+    },
+    "14": {
+      "script": "14/script.json",
+      "duration": 19.75,
+      "version": "20261010035538",
+      "rest": "color/14-color.webp"
+    },
+    "15": {
+      "script": "15/script.json",
+      "duration": 23.25,
+      "version": "20261010035601",
+      "rest": "color/15-color.webp"
+    },
+    "16": {
+      "script": "16/script.json",
+      "duration": 12.29,
+      "version": "20261010035616",
+      "rest": "color/16-color.webp"
+    },
+    "17": {
+      "script": "17/script.json",
+      "duration": 12.72,
+      "version": "20261010040720",
+      "rest": "color/17-color.webp"
+    },
+    "18": {
+      "script": "18/script.json",
+      "duration": 15.6,
+      "version": "20261010040739",
+      "rest": "color/18-color.webp"
+    },
+    "19": {
+      "script": "19/script.json",
+      "duration": 6.97,
+      "version": "20261010040746",
+      "rest": "color/19-color.webp"
+    },
+    "20": {
+      "script": "20/script.json",
+      "duration": 7.59,
+      "version": "20261010040752",
+      "rest": "color/20-color.webp"
+    },
+    "21": {
+      "script": "21/script.json",
+      "duration": 17.23,
+      "version": "20261010040817",
+      "rest": "color/21-color.webp"
+    }
+  }
+}

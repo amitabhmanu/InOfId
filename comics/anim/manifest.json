@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "strips": {
+    "01": {
+      "script": "01/script.json",
+      "duration": 6.1,
+      "version": "20261009132455",
+      "start": "01/start.webp",
+      "rest": "corrected/01-enhanced.png"
+    },
+    "02": {
+      "script": "02/script.json",
+      "duration": 20.29,
+      "version": "20261009084012"
+    },
+    "03": {
+      "script": "03/script.json",
+      "duration": 15.05,
+      "version": "20261007135126"
+    },
+    "04": {
+      "script": "04/script.json",
+      "duration": 13.75,
+      "version": "20261009083749"
+    },
+    "05": {
+      "script": "05/script.json",
+      "duration": 15.18,
+      "version": "20261007135244"
+    },
+    "06": {
+      "script": "06/script.json",
+      "duration": 20.26,
+      "version": "20261007135219"
+    },
+    "07": {
+      "script": "07/script.json",
+      "duration": 32.5,
+      "version": "20261007172125"
+    },
+    "08": {
+      "script": "08/script.json",
+      "duration": 10.46,
+      "version": "20261009083603"
+    },
+    "09": {
+      "script": "09/script.json",
+      "duration": 16.91,
+      "version": "20261009091905"
+    },
+    "10": {
+      "script": "10/script.json",
+      "duration": 20.54,
+      "version": "20261007172949"
+    },
+    "11": {
+      "script": "11/script.json",
+      "duration": 22.95,
+      "version": "20261007174657"
+    },
+    "12": {
+      "script": "12/script.json",
+      "duration": 25.98,
+      "version": "20261009091657"
+    },
+    "13": {
+      "script": "13/script.json",
+      "duration": 14.0,
+      "version": "20261007173235"
+    },
+    "14": {
+      "script": "14/script.json",
+      "duration": 19.75,
+      "version": "20261007173341"
+    },
+    "15": {
+      "script": "15/script.json",
+      "duration": 23.25,
+      "version": "20261007174326"
+    },
+    "16": {
+      "script": "16/script.json",
+      "duration": 12.29,
+      "version": "20261007174451"
+    },
+    "17": {
+      "script": "17/script.json",
+      "duration": 12.72,
+      "version": "20261007174550"
+    },
+    "18": {
+      "script": "18/script.json",
+      "duration": 15.6,
+      "version": "20261007173842"
+    },
+    "19": {
+      "script": "19/script.json",
+      "duration": 6.97,
+      "version": "20261007173940"
+    },
+    "20": {
+      "script": "20/script.json",
+      "duration": 7.59,
+      "version": "20261009131409"
+    },
+    "21": {
+      "script": "21/script.json",
+      "duration": 17.23,
+      "version": "20261009092655"
+    }
+  }
+}

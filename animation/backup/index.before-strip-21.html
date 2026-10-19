@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Institute of Idiosyncrasies</title>
+    <style>
+      :root { --ink: #151310; --paper: #f7f1e5; --red: #a1392c; --line: #d7cdbd; }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: var(--paper); font-family: Georgia, serif; }
+      .masthead { border-bottom: 5px solid var(--ink); padding: .75rem 1.5rem .85rem; text-align: center; }
+      h1 { max-width: 760px; margin: 0 auto .3rem; font-size: clamp(2rem, 4.5vw, 3.75rem); line-height: .92; letter-spacing: -.075em; text-transform: uppercase; }
+      .subtitle { max-width: 620px; margin: 0 auto; font-size: clamp(.9rem, 1.35vw, 1rem); line-height: 1.3; }
+      main { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
+      .manifesto { display: grid; gap: 1rem; grid-template-columns: 1fr 2fr; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+      h2 { margin: 0; font: 800 .85rem/1.2 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+      .manifesto p { max-width: 700px; margin: 0; font-size: 1rem; line-height: 1.3; }
+      .archive-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0 .55rem; }
+      .archive-title span { color: #655e55; font: .9rem/1.3 Arial, sans-serif; }
+      .archive-controls { display: flex; gap: .5rem; }
+      .archive-controls button { min-width: 5.25rem; padding: .55rem .8rem; border: 1px solid var(--ink); color: var(--paper); background: var(--ink); cursor: pointer; font: 700 .7rem/1 Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      .archive-controls button:hover:not(:disabled), .archive-controls button:focus-visible { color: var(--ink); background: var(--paper); outline: 2px solid var(--red); outline-offset: 2px; }
+      .archive-controls button:disabled { cursor: not-allowed; opacity: .35; }
+      .archive-controls { flex-wrap: wrap; }
+      .jump select { height: 100%; min-height: 2.1rem; max-width: 16rem; padding: .45rem .5rem; border: 1px solid var(--ink); color: var(--ink); background: var(--paper); font: 700 .7rem/1 Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+      .jump select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .archive { display: grid; grid-auto-columns: 100%; grid-auto-flow: column; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: .25rem; scroll-padding-inline: .25rem; scroll-snap-type: inline mandatory; }
+      .archive::-webkit-scrollbar { display: none; }
+      .archive:focus-visible { outline: 3px solid var(--red); outline-offset: .35rem; }
+      figure { margin: 0; padding: .55rem; background: #fffdf8; border: 1px solid var(--line); box-shadow: 4px 4px 0 rgba(21, 19, 16, .08); scroll-snap-align: start; }
+      img { display: block; width: 100%; height: auto; }
+      figcaption { padding: .65rem .25rem .1rem; color: #655e55; font: .75rem/1.2 Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      footer { padding: 2rem 1rem; color: var(--paper); background: var(--ink); text-align: center; font: .82rem/1.4 Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      @media (max-width: 650px) { .masthead { padding-top: .7rem; } .manifesto { gap: .4rem; grid-template-columns: 1fr; } .manifesto p { font-size: .95rem; } .archive-title { align-items: flex-start; flex-direction: column; } }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>The Institute of Idiosyncrasies</h1>
+      <p class="subtitle">A campus comic about exams, hostels, procrastination, and the strange logic of student life.</p>
+    </header>
+    <main>
+      <section class="manifesto" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p>Hand-drawn strips about academic anxieties, temporary wisdom, and enduring idiosyncrasies.</p>
+      </section>
+      <section aria-labelledby="archive-heading">
+        <div class="archive-title">
+          <div><h2 id="archive-heading">The archive</h2><span>Pick a strip, or use the buttons or arrow keys to read in sequence</span></div>
+          <div class="archive-controls" aria-label="Comic strip navigation">
+            <label class="jump"><span class="visually-hidden">Go to strip</span><select id="jump" aria-label="Go to strip"></select></label>
+            <button type="button" data-direction="previous" disabled>Previous</button>
+            <button type="button" data-direction="next">Next</button>
+          </div>
+        </div>
+        <div class="archive" tabindex="0" role="region" aria-label="Restored comic strip archive. Use the left and right arrow keys to read in sequence.">
+          <figure><img src="enhanced/01-enhanced.png" alt="The Institute of Idiosyncrasies strip 1"><figcaption>01 — The classes are still on</figcaption></figure>
+          <figure><img src="enhanced/02-enhanced.png" alt="The Institute of Idiosyncrasies strip 2"><figcaption>02 — East is east</figcaption></figure>
+          <figure><img src="enhanced/03-enhanced.png" alt="The Institute of Idiosyncrasies strip 3"><figcaption>03 — Contemplating nature</figcaption></figure>
+          <figure><img src="corrected/04-enhanced.png" alt="The Institute of Idiosyncrasies strip 4"><figcaption>04 — What’s mobile in this?</figcaption></figure>
+          <figure><img src="corrected/05-enhanced.png" alt="The Institute of Idiosyncrasies strip 5"><figcaption>05 — Free in your bus</figcaption></figure>
+          <figure><img src="corrected/06-enhanced.png" alt="The Institute of Idiosyncrasies strip 6"><figcaption>06 — The course of the maggu</figcaption></figure>
+          <figure><img src="corrected/07-enhanced.png" alt="The Institute of Idiosyncrasies strip 7"><figcaption>07 — Feeling wiser?</figcaption></figure>
+          <figure><img src="corrected/08-enhanced.png" alt="The Institute of Idiosyncrasies strip 8"><figcaption>08 — The usual subjects</figcaption></figure>
+          <figure><img src="enhanced/09-enhanced.png" alt="The Institute of Idiosyncrasies strip 9"><figcaption>09 — Eight hours to cram</figcaption></figure>
+          <figure><img src="corrected/10-enhanced.png" alt="The Institute of Idiosyncrasies strip 10"><figcaption>10 — The leisure notes</figcaption></figure>
+          <figure><img src="enhanced/11-enhanced.png" alt="The Institute of Idiosyncrasies strip 11"><figcaption>11 — A complete blackout</figcaption></figure>
+          <figure><img src="enhanced/12-enhanced.png" alt="The Institute of Idiosyncrasies strip 12"><figcaption>12 — Extreme measures</figcaption></figure>
+          <figure><img src="enhanced/13-enhanced.png" alt="The Institute of Idiosyncrasies strip 13"><figcaption>13 — Fresh before a test</figcaption></figure>
+          <figure><img src="corrected/14-enhanced.png" alt="The Institute of Idiosyncrasies strip 14"><figcaption>14 — Hot lazy afternoons</figcaption></figure>
+          <figure><img src="corrected/15-enhanced.png" alt="The Institute of Idiosyncrasies strip 15"><figcaption>15 — Nostalgia</figcaption></figure>
+          <figure><img src="enhanced/16-enhanced.png" alt="The Institute of Idiosyncrasies strip 16"><figcaption>16 — Days forever past</figcaption></figure>
+          <figure><img src="enhanced/17-enhanced.png" alt="The Institute of Idiosyncrasies strip 17"><figcaption>17 — The wrong subject</figcaption></figure>
+          <figure><img src="enhanced/18-enhanced.png" alt="The Institute of Idiosyncrasies strip 18"><figcaption>18 — A cricket critic</figcaption></figure>
+          <figure><img src="corrected/19-enhanced.png" alt="The Institute of Idiosyncrasies strip 19"><figcaption>19 — The pump</figcaption></figure>
+          <figure><img src="enhanced/20-enhanced.png" alt="The Institute of Idiosyncrasies strip 20"><figcaption>20 — The queue</figcaption></figure>
+        </div>
+      </section>
+    </main>
+    <footer>© Amitabh Manu · The Institute of Idiosyncrasies</footer>
+    <script>
+      const archive = document.querySelector('.archive');
+      const previousButton = document.querySelector('[data-direction="previous"]');
+      const nextButton = document.querySelector('[data-direction="next"]');
+      const step = () => archive.querySelector('figure').getBoundingClientRect().width + 20;
+      const updateButtons = () => {
+        previousButton.disabled = archive.scrollLeft <= 1;
+        nextButton.disabled = archive.scrollLeft + archive.clientWidth >= archive.scrollWidth - 1;
+      };
+      const move = (direction) => archive.scrollBy({ left: direction * step(), behavior: 'smooth' });
+
+      previousButton.addEventListener('click', () => move(-1));
+      nextButton.addEventListener('click', () => move(1));
+      archive.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      // Jump straight to any strip; the address (#11) remembers it so it can be shared.
+      const jump = document.querySelector('#jump');
+      const figures = [...archive.querySelectorAll('figure')];
+      figures.forEach((fig, i) => {
+        fig.id = `strip-${String(i + 1).padStart(2, '0')}`;
+        jump.add(new Option(fig.querySelector('figcaption').textContent, String(i)));
+      });
+      const goTo = (i, smooth = true) => {
+        const fig = figures[i];
+        if (fig) archive.scrollTo({ left: fig.offsetLeft - archive.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+      };
+      jump.addEventListener('change', () => {
+        goTo(+jump.value);
+        history.replaceState(null, '', `#${String(+jump.value + 1).padStart(2, '0')}`);
+      });
+      const current = () => Math.round(archive.scrollLeft / step());
+      archive.addEventListener('scroll', () => { jump.value = String(Math.min(figures.length - 1, current())); }, { passive: true });
+      const fromHash = parseInt(location.hash.replace(/\D/g, ''), 10);
+      if (fromHash >= 1 && fromHash <= figures.length) requestAnimationFrame(() => goTo(fromHash - 1, false));
+
+      archive.addEventListener('scroll', updateButtons, { passive: true });
+      window.addEventListener('resize', updateButtons);
+      updateButtons();
+    </script>
+    <script src="anim/player.js" defer></script>
+  </body>
+</html>

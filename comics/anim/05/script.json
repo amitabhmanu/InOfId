@@ -1,0 +1,489 @@
+{
+  "strip": "05",
+  "gestures": [
+    {
+      "layer": "mover-cond2-hand",
+      "motion": "wave",
+      "amount": 5,
+      "at": 9.416,
+      "dur": 3.213
+    }
+  ],
+  "version": "20261007135244",
+  "size": [
+    2169,
+    725
+  ],
+  "panels": [
+    [
+      21,
+      73,
+      939,
+      647
+    ],
+    [
+      952,
+      74,
+      2117,
+      646
+    ]
+  ],
+  "layers": [
+    {
+      "id": "plate",
+      "kind": "plate",
+      "src": "plate.webp"
+    },
+    {
+      "id": "text-b1",
+      "kind": "text",
+      "src": "text-b1.webp"
+    },
+    {
+      "id": "text-b2",
+      "kind": "text",
+      "src": "text-b2.webp"
+    },
+    {
+      "id": "text-b3",
+      "kind": "text",
+      "src": "text-b3.webp"
+    },
+    {
+      "id": "mover-pax-head",
+      "kind": "mover",
+      "src": "mover-pax-head.webp",
+      "origin": [
+        595,
+        460
+      ],
+      "role": "head"
+    },
+    {
+      "id": "mover-pax-mouth",
+      "kind": "mover",
+      "src": "mover-pax-mouth.webp",
+      "origin": [
+        570.5,
+        436
+      ],
+      "role": "mouth",
+      "parent": "mover-pax-head"
+    },
+    {
+      "id": "mover-cond1-head",
+      "kind": "mover",
+      "src": "mover-cond1-head.webp",
+      "origin": [
+        330,
+        255
+      ],
+      "role": "head"
+    },
+    {
+      "id": "mover-cond1-mouth",
+      "kind": "mover",
+      "src": "mover-cond1-mouth.webp",
+      "origin": [
+        347.0,
+        228
+      ],
+      "role": "mouth",
+      "parent": "mover-cond1-head"
+    },
+    {
+      "id": "mover-cond2-head",
+      "kind": "mover",
+      "src": "mover-cond2-head.webp",
+      "origin": [
+        1385,
+        245
+      ],
+      "role": "head"
+    },
+    {
+      "id": "mover-cond2-mouth",
+      "kind": "mover",
+      "src": "mover-cond2-mouth.webp",
+      "origin": [
+        1396.5,
+        198
+      ],
+      "role": "mouth",
+      "parent": "mover-cond2-head"
+    },
+    {
+      "id": "mover-cond2-hand",
+      "kind": "mover",
+      "src": "mover-cond2-hand.webp",
+      "origin": [
+        1100,
+        292
+      ],
+      "role": "hand"
+    }
+  ],
+  "beats": [
+    {
+      "at": 0.0,
+      "camera": {
+        "panel": 0,
+        "zoom": 1.2,
+        "dur": 0.8,
+        "box": [
+          21,
+          73,
+          939,
+          647
+        ]
+      }
+    },
+    {
+      "at": 0.8,
+      "say": {
+        "bubble": "b1",
+        "layer": "text-b1",
+        "who": "bus-passenger",
+        "text": "Would you let me travel for free in your bus?",
+        "dur": 3.968,
+        "lines": [
+          {
+            "y0": 286,
+            "y1": 349,
+            "x0": 690,
+            "x1": 932
+          },
+          {
+            "y0": 349,
+            "y1": 381,
+            "x0": 689,
+            "x1": 897
+          },
+          {
+            "y0": 381,
+            "y1": 420,
+            "x0": 697,
+            "x1": 889
+          }
+        ],
+        "audio": "b1.ogg",
+        "audio_alt": "b1.mp3",
+        "env": [
+          0.07,
+          0.24,
+          0.55,
+          0.76,
+          0.78,
+          0.87,
+          0.95,
+          0.93,
+          0.88,
+          0.82,
+          0.8,
+          0.7,
+          0.39,
+          0.12,
+          0.22,
+          0.52,
+          0.7,
+          0.71,
+          0.57,
+          0.3,
+          0.09,
+          0.17,
+          0.53,
+          0.88,
+          0.96,
+          0.75,
+          0.55,
+          0.65,
+          0.75,
+          0.61,
+          0.31,
+          0.08,
+          0.18,
+          0.52,
+          0.73,
+          0.77,
+          0.65,
+          0.38,
+          0.21,
+          0.12,
+          0.04,
+          0.01,
+          0.0,
+          0.0,
+          0.05,
+          0.25,
+          0.6,
+          0.83,
+          0.75,
+          0.52,
+          0.29,
+          0.09,
+          0.08,
+          0.28,
+          0.55,
+          0.69,
+          0.71,
+          0.68,
+          0.65,
+          0.57,
+          0.43,
+          0.33,
+          0.38,
+          0.6,
+          0.68,
+          0.47,
+          0.2,
+          0.06,
+          0.03,
+          0.02,
+          0.02,
+          0.01,
+          0.01,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "talk": {
+          "head": "mover-pax-head",
+          "mouth": "mover-pax-mouth"
+        }
+      }
+    },
+    {
+      "at": 5.118,
+      "say": {
+        "bubble": "b2",
+        "layer": "text-b2",
+        "who": "would-be-conductor",
+        "text": "That's not exactly what I had in mind..",
+        "dur": 3.148,
+        "lines": [
+          {
+            "y0": 82,
+            "y1": 154,
+            "x0": 513,
+            "x1": 933
+          }
+        ],
+        "audio": "b2.ogg",
+        "audio_alt": "b2.mp3",
+        "env": [
+          0.05,
+          0.3,
+          0.66,
+          0.58,
+          0.2,
+          0.03,
+          0.11,
+          0.37,
+          0.65,
+          0.82,
+          0.92,
+          0.78,
+          0.36,
+          0.14,
+          0.27,
+          0.37,
+          0.19,
+          0.06,
+          0.21,
+          0.58,
+          0.8,
+          0.55,
+          0.17,
+          0.13,
+          0.26,
+          0.2,
+          0.06,
+          0.01,
+          0.02,
+          0.11,
+          0.28,
+          0.57,
+          0.87,
+          0.84,
+          0.52,
+          0.44,
+          0.65,
+          0.68,
+          0.5,
+          0.41,
+          0.4,
+          0.31,
+          0.18,
+          0.11,
+          0.07,
+          0.13,
+          0.37,
+          0.52,
+          0.52,
+          0.53,
+          0.68,
+          0.87,
+          0.84,
+          0.56,
+          0.26,
+          0.11,
+          0.05,
+          0.02,
+          0.01,
+          0.01,
+          0.01,
+          0.0
+        ],
+        "talk": {
+          "head": "mover-cond1-head",
+          "mouth": "mover-cond1-mouth"
+        }
+      }
+    },
+    {
+      "at": 8.616,
+      "camera": {
+        "panel": 1,
+        "zoom": 1.2,
+        "dur": 0.8,
+        "box": [
+          952,
+          74,
+          2117,
+          646
+        ]
+      }
+    },
+    {
+      "at": 9.416,
+      "say": {
+        "bubble": "b3",
+        "layer": "text-b3",
+        "who": "would-be-conductor",
+        "text": "...when I said that I wanted to be a conductor!",
+        "dur": 3.213,
+        "lines": [
+          {
+            "y0": 416,
+            "y1": 456,
+            "x0": 974,
+            "x1": 1245
+          },
+          {
+            "y0": 456,
+            "y1": 534,
+            "x0": 966,
+            "x1": 1298
+          }
+        ],
+        "audio": "b3.ogg",
+        "audio_alt": "b3.mp3",
+        "env": [
+          0.08,
+          0.21,
+          0.33,
+          0.54,
+          0.72,
+          0.67,
+          0.54,
+          0.34,
+          0.13,
+          0.18,
+          0.53,
+          0.81,
+          0.75,
+          0.51,
+          0.25,
+          0.08,
+          0.04,
+          0.27,
+          0.75,
+          0.98,
+          0.76,
+          0.32,
+          0.3,
+          0.62,
+          0.74,
+          0.79,
+          0.84,
+          0.76,
+          0.53,
+          0.37,
+          0.54,
+          0.84,
+          0.98,
+          0.85,
+          0.55,
+          0.52,
+          0.57,
+          0.29,
+          0.09,
+          0.27,
+          0.44,
+          0.39,
+          0.45,
+          0.66,
+          0.79,
+          0.66,
+          0.28,
+          0.24,
+          0.58,
+          0.72,
+          0.6,
+          0.59,
+          0.72,
+          0.58,
+          0.21,
+          0.27,
+          0.71,
+          0.89,
+          0.67,
+          0.32,
+          0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "talk": {
+          "head": "mover-cond2-head",
+          "mouth": "mover-cond2-mouth"
+        }
+      }
+    },
+    {
+      "at": 9.916,
+      "move": {
+        "layer": "cond2-hand",
+        "at": 0.5,
+        "dur": 0.8,
+        "keyframes": [
+          {
+            "y": -6,
+            "rotate": -4
+          },
+          {
+            "y": 2
+          },
+          {
+            "y": 0,
+            "rotate": 0
+          }
+        ]
+      }
+    },
+    {
+      "at": 13.379,
+      "camera": {
+        "full": true,
+        "dur": 0.8
+      }
+    }
+  ],
+  "duration": 15.18,
+  "voice_engine": [
+    "files"
+  ]
+}

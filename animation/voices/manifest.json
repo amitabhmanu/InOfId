@@ -1,0 +1,508 @@
+{
+  "clips": {
+    "11-00-specs.wav": {
+      "strip": "11",
+      "line": 0,
+      "speaker": "specs",
+      "text": "Tomorrow's the big test, it's midnight, and I am yet to begin preparations!",
+      "voice": "4e47b1569d35",
+      "seconds": 5.46
+    },
+    "11-01-specs.wav": {
+      "strip": "11",
+      "line": 1,
+      "speaker": "specs",
+      "text": "But despair I will not! With determination and the best of the notes photocopied, nothing can go wrong...",
+      "voice": "4e47b1569d35",
+      "seconds": 7.06
+    },
+    "11-02-specs.wav": {
+      "strip": "11",
+      "line": 2,
+      "speaker": "specs",
+      "text": "...with the minor exception of a complete blackout.",
+      "voice": "4e47b1569d35",
+      "seconds": 3.58
+    },
+    "01-00-hostel-walker.wav": {
+      "strip": "01",
+      "line": 0,
+      "speaker": "hostel-walker",
+      "text": "Go back to bed. The classes are still on!",
+      "voice": "c17f7ff50905",
+      "seconds": 2.76
+    },
+    "02-00-desk-poet.wav": {
+      "strip": "02",
+      "line": 0,
+      "speaker": "desk-poet",
+      "text": "East is east 'n west is west... ne'er the twain shall meet.",
+      "voice": "044dd95ffa9a",
+      "seconds": 6.15
+    },
+    "02-01-hostel-crooner.wav": {
+      "strip": "02",
+      "line": 1,
+      "speaker": "hostel-crooner",
+      "text": "O'oy! Bhangra pop! Desi bop! Wai mahi!! Oy! Oy!",
+      "voice": "422657fa11ab",
+      "seconds": 5.46
+    },
+    "02-02-chair-loafer.wav": {
+      "strip": "02",
+      "line": 2,
+      "speaker": "chair-loafer",
+      "text": "If only that was true, buddy! If only that was true!",
+      "voice": "dd9d833408d1",
+      "seconds": 4.77
+    },
+    "03-00-curly.wav": {
+      "strip": "03",
+      "line": 0,
+      "speaker": "curly",
+      "text": "Tell me again.. why do you come here every semester end?",
+      "voice": "3393a2dad8b0",
+      "seconds": 3.08
+    },
+    "03-01-nature-lover.wav": {
+      "strip": "03",
+      "line": 1,
+      "speaker": "nature-lover",
+      "text": "Contemplating nature is a great way to unlearn..",
+      "voice": "c68baef9b01d",
+      "seconds": 4.03
+    },
+    "03-02-nature-lover.wav": {
+      "strip": "03",
+      "line": 2,
+      "speaker": "nature-lover",
+      "text": "...and it's cheaper than going to the movies!",
+      "voice": "c68baef9b01d",
+      "seconds": 3.53
+    },
+    "04-00-lounger.wav": {
+      "strip": "04",
+      "line": 0,
+      "speaker": "lounger",
+      "text": "Lying right here (we're talking days), taken photos, emailed them, listened to music, even ordered food...",
+      "voice": "cd5e3ef3783f",
+      "seconds": 6.75
+    },
+    "04-01-lounger.wav": {
+      "strip": "04",
+      "line": 1,
+      "speaker": "lounger",
+      "text": "...which leads me to wonder what's mobile in this!",
+      "voice": "cd5e3ef3783f",
+      "seconds": 2.51
+    },
+    "05-00-bus-passenger.wav": {
+      "strip": "05",
+      "line": 0,
+      "speaker": "bus-passenger",
+      "text": "Would you let me travel for free in your bus?",
+      "voice": "7adcade8a78a",
+      "seconds": 3.98
+    },
+    "05-01-would-be-conductor.wav": {
+      "strip": "05",
+      "line": 1,
+      "speaker": "would-be-conductor",
+      "text": "That's not exactly what I had in mind..",
+      "voice": "89158963a7e7",
+      "seconds": 3.47
+    },
+    "05-02-would-be-conductor.wav": {
+      "strip": "05",
+      "line": 2,
+      "speaker": "would-be-conductor",
+      "text": "...when I said that I wanted to be a conductor!",
+      "voice": "89158963a7e7",
+      "seconds": 3.44
+    },
+    "06-00-senior.wav": {
+      "strip": "06",
+      "line": 0,
+      "speaker": "senior",
+      "text": "About this room... they say that everyone who stays here graduates with honors!",
+      "voice": "3d7f5fead9e8",
+      "seconds": 6.23
+    },
+    "06-01-senior.wav": {
+      "strip": "06",
+      "line": 1,
+      "speaker": "senior",
+      "text": "Tread with trepidation for here in lies the curse of the maggu!",
+      "voice": "3d7f5fead9e8",
+      "seconds": 3.78
+    },
+    "06-02-maggu.wav": {
+      "strip": "06",
+      "line": 2,
+      "speaker": "maggu",
+      "text": "Would you take your sorry existence elsewhere and leave me to study in peace!",
+      "voice": "49337a85766b",
+      "seconds": 5.49
+    },
+    "07-00-senior.wav": {
+      "strip": "07",
+      "line": 0,
+      "speaker": "senior",
+      "text": "There's only one surefire way to know if a man is in the right. Press yourself against the door and his aura will instantly make you wiser.",
+      "voice": "3d7f5fead9e8",
+      "seconds": 11.63
+    },
+    "07-01-maggu.wav": {
+      "strip": "07",
+      "line": 1,
+      "speaker": "maggu",
+      "text": "Go away!!",
+      "voice": "49337a85766b",
+      "seconds": 1.24
+    },
+    "07-02-senior.wav": {
+      "strip": "07",
+      "line": 2,
+      "speaker": "senior",
+      "text": "Feeling wiser?",
+      "voice": "3d7f5fead9e8",
+      "seconds": 1.5
+    },
+    "07-03-spike.wav": {
+      "strip": "07",
+      "line": 3,
+      "speaker": "spike",
+      "text": "Not really.",
+      "voice": "66bd05d32738",
+      "seconds": 1.76
+    },
+    "07-04-senior.wav": {
+      "strip": "07",
+      "line": 4,
+      "speaker": "senior",
+      "text": "A bit wiser?",
+      "voice": "3d7f5fead9e8",
+      "seconds": 1.5
+    },
+    "07-05-spike.wav": {
+      "strip": "07",
+      "line": 5,
+      "speaker": "spike",
+      "text": "A bit thicker, but not wiser.",
+      "voice": "66bd05d32738",
+      "seconds": 2.51
+    },
+    "07-06-maggu.wav": {
+      "strip": "07",
+      "line": 6,
+      "speaker": "maggu",
+      "text": "And never come back!!",
+      "voice": "49337a85766b",
+      "seconds": 1.63
+    },
+    "07-07-spike.wav": {
+      "strip": "07",
+      "line": 7,
+      "speaker": "spike",
+      "text": "Feeling wiser? I'm not even feeling any more intelligent...",
+      "voice": "66bd05d32738",
+      "seconds": 4.23
+    },
+    "07-08-senior.wav": {
+      "strip": "07",
+      "line": 8,
+      "speaker": "senior",
+      "text": "He's definitely not in there!",
+      "voice": "3d7f5fead9e8",
+      "seconds": 2.21
+    },
+    "08-00-spike.wav": {
+      "strip": "08",
+      "line": 0,
+      "speaker": "spike",
+      "text": "So you flunked again! Which ones this time?",
+      "voice": "66bd05d32738",
+      "seconds": 4.05
+    },
+    "08-01-specs.wav": {
+      "strip": "08",
+      "line": 1,
+      "speaker": "specs",
+      "text": "Nothing but...",
+      "voice": "4e47b1569d35",
+      "seconds": 1.18
+    },
+    "09-00-specs.wav": {
+      "strip": "09",
+      "line": 0,
+      "speaker": "specs",
+      "text": "It's 12 o'clock, the night before a big test...",
+      "voice": "4e47b1569d35",
+      "seconds": 4.16
+    },
+    "09-01-specs.wav": {
+      "strip": "09",
+      "line": 1,
+      "speaker": "specs",
+      "text": "...which gives me 8 hours to cram what others took a semester to learn!",
+      "voice": "4e47b1569d35",
+      "seconds": 5.32
+    },
+    "09-02-specs.wav": {
+      "strip": "09",
+      "line": 2,
+      "speaker": "specs",
+      "text": "Ahh!! The thrills of education!",
+      "voice": "4e47b1569d35",
+      "seconds": 2.46
+    },
+    "10-00-specs.wav": {
+      "strip": "10",
+      "line": 0,
+      "speaker": "specs",
+      "text": "These leisure notes that I have photocopied from the class topper are my only means of salvation.",
+      "voice": "4e47b1569d35",
+      "seconds": 7.22
+    },
+    "10-01-specs.wav": {
+      "strip": "10",
+      "line": 1,
+      "speaker": "specs",
+      "text": "But what my conscience would not let me study were the fruits of somebody else's labour.",
+      "voice": "4e47b1569d35",
+      "seconds": 5.6
+    },
+    "10-02-specs.wav": {
+      "strip": "10",
+      "line": 2,
+      "speaker": "specs",
+      "text": "Either that, or my laziness would not!",
+      "voice": "4e47b1569d35",
+      "seconds": 2.91
+    },
+    "12-00-specs.wav": {
+      "strip": "12",
+      "line": 0,
+      "speaker": "specs",
+      "text": "As with every other blackout the night before a big test, this one is also likely to be due to a power grid failure that'll not get fixed overnight.",
+      "voice": "4e47b1569d35",
+      "seconds": 10.29
+    },
+    "12-01-specs.wav": {
+      "strip": "12",
+      "line": 1,
+      "speaker": "specs",
+      "text": "I am forced to take recourse to extreme measures to resolve this situation.",
+      "voice": "4e47b1569d35",
+      "seconds": 5.03
+    },
+    "12-02-specs.wav": {
+      "strip": "12",
+      "line": 2,
+      "speaker": "specs",
+      "text": "Izzzzzz.",
+      "voice": "4e47b1569d35",
+      "seconds": 1.03
+    },
+    "13-00-curly.wav": {
+      "strip": "13",
+      "line": 0,
+      "speaker": "curly",
+      "text": "What?? You could not study because you slept through the night?",
+      "voice": "3393a2dad8b0",
+      "seconds": 3.51
+    },
+    "13-01-specs.wav": {
+      "strip": "13",
+      "line": 1,
+      "speaker": "specs",
+      "text": "The way I look at it...",
+      "voice": "4e47b1569d35",
+      "seconds": 1.96
+    },
+    "13-02-specs.wav": {
+      "strip": "13",
+      "line": 2,
+      "speaker": "specs",
+      "text": "...I've never ever felt this fresh before a test!",
+      "voice": "4e47b1569d35",
+      "seconds": 3.46
+    },
+    "14-00-spike.wav": {
+      "strip": "14",
+      "line": 0,
+      "speaker": "spike",
+      "text": "These hot lazy afternoons! Don't they make you wish you were a child again, away from the worries of approaching adulthood?",
+      "voice": "66bd05d32738",
+      "seconds": 9.57
+    },
+    "14-01-specs.wav": {
+      "strip": "14",
+      "line": 1,
+      "speaker": "specs",
+      "text": "I wouldn't know about that! These worries you are talking about... I don't seem to have any.",
+      "voice": "4e47b1569d35",
+      "seconds": 6.2
+    },
+    "15-00-specs.wav": {
+      "strip": "15",
+      "line": 0,
+      "speaker": "specs",
+      "text": "Nostalgia sure does bring a big lump in the throat.",
+      "voice": "4e47b1569d35",
+      "seconds": 4.26
+    },
+    "15-01-specs.wav": {
+      "strip": "15",
+      "line": 1,
+      "speaker": "specs",
+      "text": "Love's outmoded. They should base movies on nostalgia instead.",
+      "voice": "4e47b1569d35",
+      "seconds": 4.96
+    },
+    "15-02-specs.wav": {
+      "strip": "15",
+      "line": 2,
+      "speaker": "specs",
+      "text": "Now only if someone can figure out how to get the hero to dance around the trees chasing a scantily clad girl full of nostalgia.",
+      "voice": "4e47b1569d35",
+      "seconds": 9.24
+    },
+    "16-00-specs.wav": {
+      "strip": "16",
+      "line": 0,
+      "speaker": "specs",
+      "text": "Is nostalgia fond remembrances of days forever past?",
+      "voice": "4e47b1569d35",
+      "seconds": 4.5
+    },
+    "16-01-specs.wav": {
+      "strip": "16",
+      "line": 1,
+      "speaker": "specs",
+      "text": "Or is it a desperate desire to escape the painful present?",
+      "voice": "4e47b1569d35",
+      "seconds": 3.7
+    },
+    "17-00-curly.wav": {
+      "strip": "17",
+      "line": 0,
+      "speaker": "curly",
+      "text": "You forgot the way to the examination hall?",
+      "voice": "3393a2dad8b0",
+      "seconds": 2.07
+    },
+    "17-01-specs.wav": {
+      "strip": "17",
+      "line": 1,
+      "speaker": "specs",
+      "text": "It's just as well I did too...",
+      "voice": "4e47b1569d35",
+      "seconds": 2.83
+    },
+    "17-02-specs.wav": {
+      "strip": "17",
+      "line": 2,
+      "speaker": "specs",
+      "text": "...because I had studied up the wrong subject!",
+      "voice": "4e47b1569d35",
+      "seconds": 2.98
+    },
+    "18-00-curly.wav": {
+      "strip": "18",
+      "line": 0,
+      "speaker": "curly",
+      "text": "Did you see that guy? What cheek!",
+      "voice": "3393a2dad8b0",
+      "seconds": 2.25
+    },
+    "18-01-specs.wav": {
+      "strip": "18",
+      "line": 1,
+      "speaker": "specs",
+      "text": "There's only one tie that binds this country together, and nobody can say bad of it...",
+      "voice": "4e47b1569d35",
+      "seconds": 6.04
+    },
+    "18-02-specs.wav": {
+      "strip": "18",
+      "line": 2,
+      "speaker": "specs",
+      "text": "Not even behind their backs!",
+      "voice": "4e47b1569d35",
+      "seconds": 2.3
+    },
+    "19-00-pump-customer.wav": {
+      "strip": "19",
+      "line": 0,
+      "speaker": "pump-customer",
+      "text": "He says he'll start the pump only after Sachin gets out!",
+      "voice": "828fcfe1c014",
+      "seconds": 3.84
+    },
+    "20-00-queue-talker.wav": {
+      "strip": "20",
+      "line": 0,
+      "speaker": "queue-talker",
+      "text": "Out here, queue is a syllable that spans an eternity!",
+      "voice": "ef7c59b884e5",
+      "seconds": 3.45
+    },
+    "08-02-specs.wav": {
+      "strip": "08",
+      "line": 2,
+      "speaker": "specs",
+      "text": "The Usual Subjects",
+      "voice": "4e47b1569d35",
+      "seconds": 1.76
+    },
+    "21-00-specs.wav": {
+      "strip": "21",
+      "line": 0,
+      "speaker": "specs",
+      "text": "\"The unexamined life is not worth living.\" Socrates.",
+      "voice": "4e47b1569d35",
+      "seconds": 4.13
+    },
+    "21-01-curly.wav": {
+      "strip": "21",
+      "line": 1,
+      "speaker": "curly",
+      "text": "\"Let them eat cake.\" Marie Antoinette!",
+      "voice": "3393a2dad8b0",
+      "seconds": 2.07
+    },
+    "21-02-specs.wav": {
+      "strip": "21",
+      "line": 2,
+      "speaker": "specs",
+      "text": "\"Cigarette smoking is injurious to health.\"",
+      "voice": "4e47b1569d35",
+      "seconds": 3.24
+    },
+    "21-03-curly.wav": {
+      "strip": "21",
+      "line": 3,
+      "speaker": "curly",
+      "text": "Who said that?",
+      "voice": "3393a2dad8b0",
+      "seconds": 1.29
+    },
+    "21-04-specs.wav": {
+      "strip": "21",
+      "line": 4,
+      "speaker": "specs",
+      "text": "Statutor.",
+      "voice": "4e47b1569d35",
+      "seconds": 1.27
+    },
+    "20-00-specs.wav": {
+      "strip": "20",
+      "line": 0,
+      "speaker": "specs",
+      "text": "Out here, queue is a syllable that spans an eternity!",
+      "voice": "4e47b1569d35",
+      "seconds": 4.45
+    }
+  }
+}

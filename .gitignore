@@ -1,0 +1,21 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Voice model weights live outside this folder; never commit them
+*.safetensors
+*.ckpt
+*.pt
+
+# Mirror and hand-off zips
+*.zip
+
+# Pipeline scratch output
+animation/pipeline/work/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

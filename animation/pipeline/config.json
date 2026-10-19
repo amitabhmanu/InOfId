@@ -1,0 +1,16 @@
+{
+  "site_dir": "../../comics",
+  "anim_subdir": "anim",
+  "dialogue": "../dialogue.json",
+  "cast": "../cast.json",
+  "corrected_dir": "../corrected",
+  "work_dir": "work",
+  "strip_size": [
+    2170,
+    725
+  ],
+  "voice_engine": "auto",
+  "inpaint_engine": "auto",
+  "voice_files": "../voices",
+  "parler_model": "ai4bharat/indic-parler-tts"
+}

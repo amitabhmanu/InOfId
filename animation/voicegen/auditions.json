@@ -1,0 +1,44 @@
+{
+  "note": "Candidate voices per character, each built on one of Indic Parler-TTS's named Indian speakers. make_voices.py --audition renders one sample line per candidate to voices/audition/<character>-<speaker>.wav. The chosen candidate's description and seed go into cast.json.",
+  "tail": "The recording is very clear and close up, with no background noise.",
+  "characters": {
+    "specs": {"line": "It's 12 o'clock, the night before a big test...", "candidates": [
+      {"speaker": "Rohit", "seed": 1101, "description": "Rohit's voice is calm, deep and slightly low-pitched. He speaks English with a Lucknowi Hindi accent, at a slow, measured pace, slightly expressive and theatrical, like a storyteller building up to a punchline."},
+      {"speaker": "Aman", "seed": 1101, "description": "Aman's voice is calm, deep and low-pitched. He speaks English with a North Indian Hindi accent, at a slow, measured pace, slightly expressive and mock-heroic."},
+      {"speaker": "Jatin", "seed": 1101, "description": "Jatin's voice is calm and low-pitched. He speaks Indian English with a Hindi accent, at a slow, measured pace, slightly expressive and theatrical."}]},
+    "curly": {"line": "What?? You could not study because you slept through the night?", "candidates": [
+      {"speaker": "Arjun", "seed": 1202, "description": "Arjun's voice is bright and high-pitched. He speaks English with a strong Bengali accent, fast and very expressive, sounding astonished and incredulous."},
+      {"speaker": "Arnav", "seed": 1202, "description": "Arnav's voice is bright and high-pitched. He speaks English with a Bengali accent, quickly and very expressively, sounding shocked and incredulous."},
+      {"speaker": "Tapan", "seed": 1202, "description": "Tapan's voice is slightly high-pitched. He speaks English with a Kolkata Bengali accent, at a fast pace, highly expressive and incredulous."}]},
+    "spike": {"line": "A bit thicker, but not wiser.", "candidates": [
+      {"speaker": "Prakash", "seed": 1303, "description": "Prakash speaks English with a South Indian accent in a dry, flat, monotone voice, at a slow, unhurried pace, completely deadpan."},
+      {"speaker": "Harish", "seed": 1303, "description": "Harish speaks English with a South Indian accent in a dry, flat, monotone voice, slowly and deadpan, with no excitement."},
+      {"speaker": "Raghav", "seed": 1303, "description": "Raghav speaks Indian English with a Tamil accent in a flat, monotone, slightly low voice, slowly and deadpan."}]},
+    "senior": {"line": "About this room... they say that everyone who stays here graduates with honors!", "candidates": [
+      {"speaker": "Karan", "seed": 1404, "description": "Karan's voice is smooth and moderate in pitch. He speaks English with a Delhi Hindi accent, at a moderate pace, slightly expressive and conspiratorial, as if sharing a secret."},
+      {"speaker": "Dinesh", "seed": 1404, "description": "Dinesh's voice is smooth and moderate in pitch. He speaks Indian English with a Delhi accent, at a moderate pace, hushed and conspiratorial."},
+      {"speaker": "Tarun", "seed": 1404, "description": "Tarun's voice is smooth and moderate in pitch. He speaks Indian English with a North Indian accent, at a moderate pace, slightly expressive and conspiratorial."}]},
+    "maggu": {"line": "Would you take your sorry existence elsewhere and leave me to study in peace!", "candidates": [
+      {"speaker": "Vikas", "seed": 1505, "description": "Vikas speaks English with a Bihari Hindi accent, loudly and quickly, very irritated and highly expressive, sounding slightly distant behind a door."}]},
+    "desk-poet": {"line": "East is east 'n west is west... ne'er the twain shall meet.", "candidates": [
+      {"speaker": "Nikhil", "seed": 1606, "description": "Nikhil speaks English with a Marathi accent in a sing-song, moderate-pitched voice, slowly and rhythmically, expressive like reciting a poem."}]},
+    "hostel-crooner": {"line": "O'oy! Bhangra pop! Desi bop! Wai mahi!! Oy! Oy!", "candidates": [
+      {"speaker": "Divjot", "seed": 1707, "description": "Divjot speaks with a strong Punjabi accent in a loud, bright, high-pitched voice, fast and highly expressive, joyous like singing at a party, slightly distant."}]},
+    "chair-loafer": {"line": "If only that was true, buddy! If only that was true!", "candidates": [
+      {"speaker": "Ravi", "seed": 1808, "description": "Ravi speaks Indian English with a Hindi accent in a soft, wistful, slightly low-pitched voice, slowly, with a sigh."}]},
+    "nature-lover": {"line": "Contemplating nature is a great way to unlearn..", "candidates": [
+      {"speaker": "Aakash", "seed": 1909, "description": "Aakash speaks Indian English with a gentle North Indian accent in a warm, moderate-pitched voice, at a relaxed pace, dreamy and content."}]},
+    "lounger": {"line": "...which leads me to wonder what's mobile in this!", "candidates": [
+      {"speaker": "Sanjay", "seed": 2010, "description": "Sanjay speaks English with a Mumbai Marathi accent in a casual, lazy, moderate-pitched voice, quickly and offhandedly."}]},
+    "would-be-conductor": {"line": "That's not exactly what I had in mind..", "candidates": [
+      {"speaker": "Rakesh", "seed": 2111, "description": "Rakesh speaks English with a strong North Indian Hindi accent in a gruff, low-pitched, loud voice, brisk and impatient."}]},
+    "bus-passenger": {"line": "Would you let me travel for free in your bus?", "candidates": [
+      {"speaker": "Yash", "seed": 2212, "description": "Yash speaks English with a Rajasthani Hindi accent in a hopeful, polite, moderate-pitched voice, at a moderate pace."}]},
+    "hostel-walker": {"line": "Go back to bed. The classes are still on!", "candidates": [
+      {"speaker": "Thoma", "seed": 2313, "description": "Thoma speaks Indian English in a plain, moderate-pitched voice, at a normal pace, slightly distant."}]},
+    "pump-customer": {"line": "He says he'll start the pump only after Sachin gets out!", "candidates": [
+      {"speaker": "Varun", "seed": 2414, "description": "Varun speaks English with a strong Kanpur Hindi accent in an exasperated, slightly low-pitched voice, quickly and expressively."}]},
+    "queue-talker": {"line": "Out here, queue is a syllable that spans an eternity!", "candidates": [
+      {"speaker": "Kiran", "seed": 2515, "description": "Kiran speaks English with a Hyderabadi Telugu accent in a chatty, moderate-pitched voice, at a moderate pace, slightly expressive."}]}
+  }
+}
