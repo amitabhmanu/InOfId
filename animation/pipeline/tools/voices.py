@@ -129,7 +129,7 @@ def pick_engine(want):
     return "espeak"
 
 
-def write_opus(audio, sr, out):
+def write_opus(audio, sr, out, lufs=-18):
     """Trim silence at both ends, normalise loudness, encode Opus; return duration in s."""
     with tempfile.TemporaryDirectory() as td:
         raw = Path(td) / "raw.wav"
@@ -141,7 +141,7 @@ def write_opus(audio, sr, out):
         clean = Path(td) / "clean.wav"
         trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
-                        f"{trim},areverse,{trim},areverse,loudnorm=I=-18:TP=-2,aresample=48000",
+                        f"{trim},areverse,{trim},areverse,loudnorm=I={lufs}:TP=-2,aresample=48000",
                         "-ac", "1", str(clean)], check=True)
         with wave.open(str(clean)) as w:
             dur = w.getnframes() / w.getframerate()
@@ -180,7 +180,7 @@ def main():
                 sr = w.getframerate()
                 audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
             out = wd / "audio" / f"{b['id']}.opus"
-            dur = write_opus(audio, sr, out)
+            dur = write_opus(audio, sr, out, b.get("lufs", -18))  # a background sound sits below the voices
             voices[b["id"]] = {"file": out.name, "dur": dur, "engine": "sfx", "speaker": who, "text": text}
             print(f"  {b['id']}: {b['sfx']} sound, {dur:.2f} s")
             continue

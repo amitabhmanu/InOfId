@@ -31,7 +31,9 @@ def work(nn):
 
 
 def site_image(nn):
-    return SITE / "enhanced" / f"{nn}-enhanced.png"
+    """The image the page shows: comics/corrected/ (re-lettered art) when present, else enhanced/."""
+    c = SITE / "corrected" / f"{nn}-enhanced.png"
+    return c if c.exists() else SITE / "enhanced" / f"{nn}-enhanced.png"
 
 
 def source_image(nn):

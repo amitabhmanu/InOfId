@@ -440,14 +440,6 @@
       "voice": "828fcfe1c014",
       "seconds": 3.84
     },
-    "20-00-queue-talker.wav": {
-      "strip": "20",
-      "line": 0,
-      "speaker": "queue-talker",
-      "text": "Out here, queue is a syllable that spans an eternity!",
-      "voice": "ef7c59b884e5",
-      "seconds": 3.45
-    },
     "08-02-specs.wav": {
       "strip": "08",
       "line": 2,

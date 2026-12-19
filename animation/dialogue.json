@@ -359,8 +359,9 @@
     {
       "strip": "20",
       "panel": 1,
-      "speaker": "queue-talker",
-      "text": "Out here, queue is a syllable that spans an eternity!"
+      "speaker": "specs",
+      "text": "Out here, queue is a syllable that spans an eternity!",
+      "note": "Redrawn strip 20 shows Specs as the speaker (2026-10-09)"
     },
     {
       "strip": "21",

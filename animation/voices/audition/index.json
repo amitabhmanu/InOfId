@@ -1,0 +1,163 @@
+{
+  "specs-rohit.wav": {
+    "character": "specs",
+    "speaker": "Rohit",
+    "text": "It's 12 o'clock, the night before a big test...",
+    "seed": 1101,
+    "description": "Rohit's voice is calm, deep and slightly low-pitched. He speaks English with a Lucknowi Hindi accent, at a slow, measured pace, slightly expressive and theatrical, like a storyteller building up to a punchline. The recording is very clear and close up, with no background noise."
+  },
+  "specs-aman.wav": {
+    "character": "specs",
+    "speaker": "Aman",
+    "text": "It's 12 o'clock, the night before a big test...",
+    "seed": 1101,
+    "description": "Aman's voice is calm, deep and low-pitched. He speaks English with a North Indian Hindi accent, at a slow, measured pace, slightly expressive and mock-heroic. The recording is very clear and close up, with no background noise."
+  },
+  "specs-jatin.wav": {
+    "character": "specs",
+    "speaker": "Jatin",
+    "text": "It's 12 o'clock, the night before a big test...",
+    "seed": 1101,
+    "description": "Jatin's voice is calm and low-pitched. He speaks Indian English with a Hindi accent, at a slow, measured pace, slightly expressive and theatrical. The recording is very clear and close up, with no background noise."
+  },
+  "curly-arjun.wav": {
+    "character": "curly",
+    "speaker": "Arjun",
+    "text": "What?? You could not study because you slept through the night?",
+    "seed": 1202,
+    "description": "Arjun's voice is bright and high-pitched. He speaks English with a strong Bengali accent, fast and very expressive, sounding astonished and incredulous. The recording is very clear and close up, with no background noise."
+  },
+  "curly-arnav.wav": {
+    "character": "curly",
+    "speaker": "Arnav",
+    "text": "What?? You could not study because you slept through the night?",
+    "seed": 1202,
+    "description": "Arnav's voice is bright and high-pitched. He speaks English with a Bengali accent, quickly and very expressively, sounding shocked and incredulous. The recording is very clear and close up, with no background noise."
+  },
+  "curly-tapan.wav": {
+    "character": "curly",
+    "speaker": "Tapan",
+    "text": "What?? You could not study because you slept through the night?",
+    "seed": 1202,
+    "description": "Tapan's voice is slightly high-pitched. He speaks English with a Kolkata Bengali accent, at a fast pace, highly expressive and incredulous. The recording is very clear and close up, with no background noise."
+  },
+  "spike-prakash.wav": {
+    "character": "spike",
+    "speaker": "Prakash",
+    "text": "A bit thicker, but not wiser.",
+    "seed": 1303,
+    "description": "Prakash speaks English with a South Indian accent in a dry, flat, monotone voice, at a slow, unhurried pace, completely deadpan. The recording is very clear and close up, with no background noise."
+  },
+  "spike-harish.wav": {
+    "character": "spike",
+    "speaker": "Harish",
+    "text": "A bit thicker, but not wiser.",
+    "seed": 1303,
+    "description": "Harish speaks English with a South Indian accent in a dry, flat, monotone voice, slowly and deadpan, with no excitement. The recording is very clear and close up, with no background noise."
+  },
+  "spike-raghav.wav": {
+    "character": "spike",
+    "speaker": "Raghav",
+    "text": "A bit thicker, but not wiser.",
+    "seed": 1303,
+    "description": "Raghav speaks Indian English with a Tamil accent in a flat, monotone, slightly low voice, slowly and deadpan. The recording is very clear and close up, with no background noise."
+  },
+  "senior-karan.wav": {
+    "character": "senior",
+    "speaker": "Karan",
+    "text": "About this room... they say that everyone who stays here graduates with honors!",
+    "seed": 1404,
+    "description": "Karan's voice is smooth and moderate in pitch. He speaks English with a Delhi Hindi accent, at a moderate pace, slightly expressive and conspiratorial, as if sharing a secret. The recording is very clear and close up, with no background noise."
+  },
+  "senior-dinesh.wav": {
+    "character": "senior",
+    "speaker": "Dinesh",
+    "text": "About this room... they say that everyone who stays here graduates with honors!",
+    "seed": 1404,
+    "description": "Dinesh's voice is smooth and moderate in pitch. He speaks Indian English with a Delhi accent, at a moderate pace, hushed and conspiratorial. The recording is very clear and close up, with no background noise."
+  },
+  "senior-tarun.wav": {
+    "character": "senior",
+    "speaker": "Tarun",
+    "text": "About this room... they say that everyone who stays here graduates with honors!",
+    "seed": 1404,
+    "description": "Tarun's voice is smooth and moderate in pitch. He speaks Indian English with a North Indian accent, at a moderate pace, slightly expressive and conspiratorial. The recording is very clear and close up, with no background noise."
+  },
+  "maggu-vikas.wav": {
+    "character": "maggu",
+    "speaker": "Vikas",
+    "text": "Would you take your sorry existence elsewhere and leave me to study in peace!",
+    "seed": 1505,
+    "description": "Vikas speaks English with a Bihari Hindi accent, loudly and quickly, very irritated and highly expressive, sounding slightly distant behind a door. The recording is very clear and close up, with no background noise."
+  },
+  "desk-poet-nikhil.wav": {
+    "character": "desk-poet",
+    "speaker": "Nikhil",
+    "text": "East is east 'n west is west... ne'er the twain shall meet.",
+    "seed": 1606,
+    "description": "Nikhil speaks English with a Marathi accent in a sing-song, moderate-pitched voice, slowly and rhythmically, expressive like reciting a poem. The recording is very clear and close up, with no background noise."
+  },
+  "hostel-crooner-divjot.wav": {
+    "character": "hostel-crooner",
+    "speaker": "Divjot",
+    "text": "O'oy! Bhangra pop! Desi bop! Wai mahi!! Oy! Oy!",
+    "seed": 1707,
+    "description": "Divjot speaks with a strong Punjabi accent in a loud, bright, high-pitched voice, fast and highly expressive, joyous like singing at a party, slightly distant. The recording is very clear and close up, with no background noise."
+  },
+  "chair-loafer-ravi.wav": {
+    "character": "chair-loafer",
+    "speaker": "Ravi",
+    "text": "If only that was true, buddy! If only that was true!",
+    "seed": 1808,
+    "description": "Ravi speaks Indian English with a Hindi accent in a soft, wistful, slightly low-pitched voice, slowly, with a sigh. The recording is very clear and close up, with no background noise."
+  },
+  "nature-lover-aakash.wav": {
+    "character": "nature-lover",
+    "speaker": "Aakash",
+    "text": "Contemplating nature is a great way to unlearn..",
+    "seed": 1909,
+    "description": "Aakash speaks Indian English with a gentle North Indian accent in a warm, moderate-pitched voice, at a relaxed pace, dreamy and content. The recording is very clear and close up, with no background noise."
+  },
+  "lounger-sanjay.wav": {
+    "character": "lounger",
+    "speaker": "Sanjay",
+    "text": "...which leads me to wonder what's mobile in this!",
+    "seed": 2010,
+    "description": "Sanjay speaks English with a Mumbai Marathi accent in a casual, lazy, moderate-pitched voice, quickly and offhandedly. The recording is very clear and close up, with no background noise."
+  },
+  "would-be-conductor-rakesh.wav": {
+    "character": "would-be-conductor",
+    "speaker": "Rakesh",
+    "text": "That's not exactly what I had in mind..",
+    "seed": 2111,
+    "description": "Rakesh speaks English with a strong North Indian Hindi accent in a gruff, low-pitched, loud voice, brisk and impatient. The recording is very clear and close up, with no background noise."
+  },
+  "bus-passenger-yash.wav": {
+    "character": "bus-passenger",
+    "speaker": "Yash",
+    "text": "Would you let me travel for free in your bus?",
+    "seed": 2212,
+    "description": "Yash speaks English with a Rajasthani Hindi accent in a hopeful, polite, moderate-pitched voice, at a moderate pace. The recording is very clear and close up, with no background noise."
+  },
+  "hostel-walker-thoma.wav": {
+    "character": "hostel-walker",
+    "speaker": "Thoma",
+    "text": "Go back to bed. The classes are still on!",
+    "seed": 2313,
+    "description": "Thoma speaks Indian English in a plain, moderate-pitched voice, at a normal pace, slightly distant. The recording is very clear and close up, with no background noise."
+  },
+  "pump-customer-varun.wav": {
+    "character": "pump-customer",
+    "speaker": "Varun",
+    "text": "He says he'll start the pump only after Sachin gets out!",
+    "seed": 2414,
+    "description": "Varun speaks English with a strong Kanpur Hindi accent in an exasperated, slightly low-pitched voice, quickly and expressively. The recording is very clear and close up, with no background noise."
+  },
+  "queue-talker-kiran.wav": {
+    "character": "queue-talker",
+    "speaker": "Kiran",
+    "text": "Out here, queue is a syllable that spans an eternity!",
+    "seed": 2515,
+    "description": "Kiran speaks English with a Hyderabadi Telugu accent in a chatty, moderate-pitched voice, at a moderate pace, slightly expressive. The recording is very clear and close up, with no background noise."
+  }
+}

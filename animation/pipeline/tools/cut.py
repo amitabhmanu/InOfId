@@ -190,6 +190,18 @@ def main():
         plate = paper_fill(plate, pg, hole)
         band = hole & ~(cv2.erode(under, np.ones((9, 9), np.uint8)) > 0)
         plate = inpaint(plate, band)
+    # Background lines that ran behind a moving part (a wall edge behind a walker), redrawn on
+    # the plate so they show when the part moves away: plan "plate_lines" [{points, width}].
+    # Drawn only inside the holes, so the art outside is untouched.
+    if plan.get("plate_lines"):
+        # The hole is plain paper plus these lines (no edge smear to ghost the part's outline).
+        inside = cv2.dilate(under, np.ones((3, 3), np.uint8)) > 0
+        drawn = paper_fill(plate, cv2.cvtColor(plate, cv2.COLOR_RGB2GRAY).astype(np.float32), inside)
+        for ln in plan["plate_lines"]:
+            pts = np.array(ln["points"], np.float32).reshape(-1, 1, 2)
+            cv2.polylines(drawn, [np.round(pts * 16).astype(np.int32)], False, (INK_RGB,) * 3,
+                          int(ln.get("width", 4)), cv2.LINE_AA, shift=4)
+        plate[inside] = drawn[inside]
     Image.fromarray(plate).save(ld / "plate.png")
     layers.insert(0, {"id": "plate", "kind": "plate", "file": "plate.png", "bbox": [0, 0, src.shape[1], src.shape[0]]})
 

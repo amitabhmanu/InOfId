@@ -15,7 +15,7 @@ import time
 
 from PIL import Image
 
-from common import ANIM, die, load, save, site_image, strip_id, work
+from common import SITE, ANIM, die, load, save, site_image, strip_id, work
 
 CAM_DUR = 0.8      # camera glide between panels
 SAY_GAP = 0.35     # breath after a line
@@ -150,11 +150,12 @@ def main():
     for b in beats:
         if "move" in b and b["move"]["layer"] not in first:
             first[b["move"]["layer"]] = b["move"]["keyframes"][0]
-    shifts = {f"mover-{k}": (round(f.get("x", 0)), round(f.get("y", 0))) for k, f in first.items()
+    ids = {l["id"] for l in layers["layers"]}
+    shifts = {(k if k in ids else f"mover-{k}"): (round(f.get("x", 0)), round(f.get("y", 0))) for k, f in first.items()
               if round(f.get("x", 0)) or round(f.get("y", 0))}
     if shifts:
-        pose = Image.open(wd / "layers" / layers["layers"][0]["file"]).convert("RGBA")
-        for l in layers["layers"][1:]:
+        pose = Image.new("RGBA", tuple(layers["size"]), (255, 255, 255, 255))
+        for l in layers["layers"]:
             im = Image.open(wd / "layers" / l["file"]).convert("RGBA")
             dx, dy = shifts.get(l["id"], (0, 0))
             layer = Image.new("RGBA", pose.size, (0, 0, 0, 0))
@@ -162,6 +163,7 @@ def main():
             pose = Image.alpha_composite(pose, layer)
         pose.convert("RGB").save(out / "start.webp", "WEBP", quality=90, method=6)
         entry["start"] = f"{nn}/start.webp"
+        entry["rest"] = site_image(nn).relative_to(SITE).as_posix()  # the drawn strip, relative to the page
     script = {"strip": nn, "gestures": gestures, "version": version, "size": layers["size"], "panels": plan["panels"],
               "layers": files, "beats": beats, "duration": duration,
               "voice_engine": sorted({v["engine"] for v in voices.values()}) or ["none"]}
