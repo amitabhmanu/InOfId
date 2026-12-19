@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut-out motion for comic strips</title>
+<meta name="claude:search" content="A short illustrated whitepaper on cut-out motion: a lightweight way to make static, hand-drawn comic strips move for a few seconds and then settle back into the drawing. It shows before-and-after GIFs of two campus comic strips, explains the method, the per-strip script, the open-source voices and the honest limits. Styled like a ruled school notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf8ef,#1d2620);--ink:light-dark(#1b1a17,#ecebe3);--soft:light-dark(#5b574e,#b7bcb2);
+ --rule:light-dark(#c9d7ec,#2d3a32);--margin:light-dark(#d6453d,#ef7d62);--card:light-dark(#fffdf6,#25302a);
+ --band:light-dark(#1b1a17,#121814);--bandink:#fbf8ef;--accent:#e4572e;--blue:light-dark(#2f6fb0,#8fbde8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip;
+ background:var(--bg) repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:.4em}
+h3{font-size:22px;margin-bottom:.2em}
+p{margin:0 0 1em}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.read{max-width:68ch}
+header.hero{position:relative;padding:28px 0 40px;border-left:2px solid var(--margin);margin-left:clamp(8px,3vw,28px)}
+.kicker{font-family:Kalam,cursive;font-size:20px;color:var(--margin);margin-bottom:6px}
+.dek{font-size:clamp(18px,2.2vw,21px);max-width:60ch;margin:14px 0 22px;color:var(--soft)}
+figure{margin:0}
+.gif{background:var(--card);padding:10px;border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:rotate(-.4deg)}
+.gif img{display:block;width:100%;height:auto}
+.gif.alt{transform:rotate(.5deg)}
+figcaption{font-family:Kalam,cursive;font-size:17px;color:var(--soft);margin-top:12px;line-height:1.3}
+.tldr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:28px}
+.say{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:18px 22px;position:relative}
+.say:after{content:"";position:absolute;left:44px;bottom:-14px;width:22px;height:22px;background:var(--card);border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:skewX(35deg) rotate(45deg)}
+.say p:last-child{margin:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+.nums div{border-top:2px solid var(--ink);padding-top:6px}
+.nums b{display:block;font-family:Kalam,cursive;font-size:clamp(30px,4vw,42px);line-height:1}
+.nums span{font-size:14px;color:var(--soft);line-height:1.3;display:block}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:10px 0;font-family:Kalam,cursive;font-size:18px;border-block:1.5px solid var(--ink);margin:36px 0 0}
+nav.scroll a{color:var(--ink);text-decoration:none;flex:none}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--margin)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+section{padding:56px 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.rung{border:1.5px solid var(--ink);background:var(--card);padding:12px 14px 14px;border-radius:4px}
+.rung.us{background:var(--accent);color:#fffdf6;border-color:var(--accent);transform:translateY(-8px);box-shadow:5px 5px 0 var(--ink)}
+.rung h3{font-size:20px}
+.rung p{font-size:14.5px;line-height:1.4;margin:0}
+.meter{height:8px;border-radius:4px;background:var(--rule);margin:10px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.rung.us .meter{background:rgba(255,255,255,.35)}.rung.us .meter i{background:#fffdf6}
+.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps li:before{counter-increment:s;content:counter(s);font-family:Kalam,cursive;font-weight:700;font-size:22px;width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.steps b{font-weight:600}
+pre{background:var(--band);color:var(--bandink);padding:16px 18px;border-radius:6px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:0}
+.copy{font:600 14px "Source Serif 4",serif;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 16px;min-height:44px;cursor:pointer;margin-bottom:8px}
+.copy:focus-visible,nav a:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.cast div{background:var(--card);border:1.5px solid var(--ink);padding:12px 14px;border-radius:4px}
+.cast b{font-family:Kalam,cursive;font-size:24px;display:block;line-height:1.1}
+.cast span{font-size:14.5px;color:var(--soft)}
+.band{background:var(--band);color:var(--bandink);margin-top:64px;padding:48px 0 56px}
+.band h2{color:#fbf8ef}
+.band .two p{color:#d9d5c8}
+.limits{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.limits li{border-left:3px solid var(--accent);padding-left:14px;color:#d9d5c8}
+.limits b{color:#fbf8ef}
+footer{padding:28px 0 40px;font-size:14px;color:var(--soft)}
+@media(max-width:820px){.tldr,.two{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.rung.us{transform:none}}
+@media(max-width:520px){.cast,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.gif,.gif.alt{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div style="padding-left:clamp(14px,3vw,28px)">
+  <div class="kicker">A whitepaper from The Institute of Idiosyncrasies</div>
+  <h1>Comics that move just a little,<br>then sit still again</h1>
+  <p class="dek">Cut-out motion is a lightweight way to wake up old, hand-drawn comic strips. The drawing stays the star; for a few seconds, a head nods, a line gets spoken, the camera drifts to the punchline. Then the strip settles back into the page, exactly as it was drawn.</p>
+  <figure class="gif">
+   <img src="strip08-before-after.gif" width="760" height="285" alt="Strip 8 before and after: the original pencil scan, then the coloured strip where Spike asks 'So you flunked again! Which ones this time?', his head bobbing as the words appear, Specs answers 'Nothing but...', and the camera moves to the bookshelf of 'The Usual Subjects'.">
+  </figure>
+  <figcaption>Strip 8, "The Usual Subjects". The original scan, then the same strip with cut-out motion in the colour edition. Silent here; on the site, Spike and Specs speak their lines.</figcaption>
+ </div>
+</header>
+
+<div class="tldr">
+ <div class="say">
+  <p><b>The short version.</b> Somewhere between a static strip and a cartoon there is a sweet spot: cut the characters out of the original line art, move only those pieces, reveal the lettering as it is spoken, and end on the untouched drawing. No redrawing, no video files, no animator. One small player runs every strip, and each strip is just a short script.</p>
+  <p>Motion comics are not new. What is new here is how little it takes: we brought a 21-strip campus comic back to life this way, using free and open-source tools only.</p>
+ </div>
+ <div class="nums">
+  <div><b>21</b><span>strips animated, ink and colour</span></div>
+  <div><b>101</b><span>cut-out parts that move</span></div>
+  <div><b>62</b><span>lines spoken in character voices</span></div>
+  <div><b>~6 min</b><span>of motion across the archive</span></div>
+  <div><b>~8 KB</b><span>average script per strip</span></div>
+  <div><b>₹0</b><span>spent on software: all open source</span></div>
+ </div>
+</div>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#between">In between</a><a href="#cutouts">Cut-outs</a><a href="#beat">One strip, beat by beat</a><a href="#data">Data, not code</a><a href="#voices">Voices</a><a href="#colour">Ink or colour</a><a href="#loop">The review loop</a><a href="#limits">Limits</a>
+</nav>
+
+<section id="between">
+ <div class="read">
+  <h2>The gap between the page and the cartoon</h2>
+  <p>Remember reading strips in the back of a magazine, or the ones a friend drew in the margins of a lab notebook? They never moved, and that was part of the charm: the timing lived in your head. Full animation gives you timing but takes the drawing away from you. Every frame is redrawn, and the hand that made the original slowly disappears.</p>
+  <p>Cut-out motion sits on the rung in between. It adds just enough timing to land the joke and then gets out of the way.</p>
+ </div>
+ <div class="ladder" role="list">
+  <div class="rung" role="listitem"><h3>Static strip</h3><div class="meter"><i style="width:6%"></i></div><p>The original. Zero effort, all charm, timing left to the reader.</p></div>
+  <div class="rung us" role="listitem"><h3>Cut-out motion</h3><div class="meter"><i style="width:22%"></i></div><p>Original art, moved in pieces. A script per strip, a few seconds long, ends on the drawing.</p></div>
+  <div class="rung" role="listitem"><h3>Motion comic video</h3><div class="meter"><i style="width:55%"></i></div><p>Layered art edited into a video, with a soundtrack. A production per episode.</p></div>
+  <div class="rung" role="listitem"><h3>Full cartoon</h3><div class="meter"><i style="width:100%"></i></div><p>Every frame redrawn. The most life, and the furthest from the original hand.</p></div>
+ </div>
+ <p class="hand" style="font-size:16px;color:var(--soft)">Bar length: rough effort per strip, for comparison only.</p>
+</section>
+
+<section id="cutouts">
+ <div class="two">
+  <div>
+   <h2>Cut-outs, not redrawing</h2>
+   <p>Each strip is split into a few layers, all taken from the restored original:</p>
+   <ul>
+    <li><b>The plate:</b> the strip with its moving parts lifted out and the holes filled by inpainting (OpenCV, or LaMa through IOPaint), so nothing tears when a head turns.</li>
+    <li><b>The movers:</b> heads, mouths, hands, a whole walking figure, cut straight from the line art. A mouth rides on its head; a hand waves; feet tap.</li>
+    <li><b>The lettering:</b> each speech line is its own slice, wiped in left to right while it is spoken.</li>
+   </ul>
+   <p>Because every moving piece is the artist's own line, Specs, Curly and Spike still look like themselves. The only thing ever added is the occasional joining line.</p>
+  </div>
+  <figure>
+   <div class="gif alt"><img src="strip01-before-after.gif" width="760" height="285" alt="Strip 1 before and after: the original scan of a hostel corridor, then the restored ink strip where the student walks in from the right as 'Go back to bed. The classes are still on!' writes itself into place."></div>
+   <figcaption>Strip 1, "The classes are still on". The whole walker is one cut-out. He strolls in as his line writes itself out, and stops exactly where he was drawn.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="beat">
+ <div class="read">
+  <h2>One strip, beat by beat</h2>
+  <p>On the site, nothing autoplays the moment the page loads. A strip earns its moment:</p>
+ </div>
+ <ol class="steps read">
+  <li><div><b>It waits to be read.</b> Once the strip has been fully in view for about a second, it starts.</div></li>
+  <li><div><b>The camera leans in.</b> A gentle zoom glides to the first panel, the way your eye would.</div></li>
+  <li><div><b>Lines are spoken.</b> Each line wipes in while its voice plays. The speaker's mouth opens and closes with the loudness of the clip, and the head bobs along.</div></li>
+  <li><div><b>The punchline gets its pause.</b> The camera moves on to the next panel only when the last line is done.</div></li>
+  <li><div><b>Back to the drawing.</b> The camera pulls out to the full strip, the animation fades, and you are left with the original, pixel for pixel.</div></li>
+  <li><div><b>Encore.</b> Scroll away and come back, and it plays again; there is a Replay button too. Readers who ask their device for reduced motion get the lettering and voices without the camera and part movements.</div></li>
+ </ol>
+</section>
+
+<section id="data">
+ <div class="two">
+  <div>
+   <h2>A new strip is data, not code</h2>
+   <p>There is one player for the whole site: about 24 KB of plain JavaScript using only what browsers already have (Web Animations, Web Audio, IntersectionObserver). No libraries, no video files, nothing to stream.</p>
+   <p>Each strip brings its own short script: its layers, then a list of beats. Camera moves, spoken lines, and part movements are each a beat with a start time. The scripts average about 8 KB.</p>
+   <p>Producing a strip is a six-stage pipeline: prepare the strip, plan the beats, cut the layers, make the voices, build the timeline, and verify it by playing it in a headless browser on desktop and phone sizes. Planning is the only creative step; the rest is repeatable.</p>
+  </div>
+  <div>
+   <button class="copy" id="copy" type="button">Copy</button>
+<pre id="code">{ "strip": "01",
+  "layers": [
+    { "id": "plate",   "kind": "plate", "src": "plate.webp" },
+    { "id": "text-b1", "kind": "text",  "src": "text-b1.webp" },
+    { "id": "mover-walker", "kind": "mover",
+      "src": "mover-walker.webp", "origin": [520, 600] } ],
+  "beats": [
+    { "at": 0.0, "camera": { "panel": 0, "zoom": 1.3 } },
+    { "at": 0.8, "say": { "who": "hostel-walker",
+        "text": "Go back to bed. The classes are still on!",
+        "audio": "b1.ogg", "dur": 2.75 } },
+    { "at": 0.8, "move": { "layer": "walker",
+        "keyframes": [ { "x": 55 }, "…", { "x": 0 } ] } },
+    { "at": 4.3, "camera": { "full": true } } ] }</pre>
+   <p class="hand" style="font-size:16px;color:var(--soft);margin-top:8px">Strip 1's script, trimmed for reading.</p>
+  </div>
+ </div>
+</section>
+
+<section id="voices">
+ <div class="read">
+  <h2>Voices with a home town</h2>
+  <p>The cast are mostly IIT Delhi hostelites, from all over India. Generic text-to-speech voices sounded like they had never had a canteen samosa. The voices are made with Indic Parler-TTS, an open-source model released under Apache 2.0. Asking it for "an Indian accent" in a description didn't work; picking one of its named speakers did. The main cast was chosen by ear, after auditions:</p>
+ </div>
+ <div class="cast">
+  <div><b>Specs</b><span>square glasses, swept-up quiff. From Lucknow, mock-heroic. Voice: Aman.</span></div>
+  <div><b>Curly</b><span>mop of curly hair, wide eyes. From Kolkata, forever incredulous. Voice: Arjun.</span></div>
+  <div><b>Spike</b><span>spiky crew cut, sleeveless vest. From Chennai, bone-dry deadpan. Voice: Prakash.</span></div>
+ </div>
+ <p class="read">The supporting cast, from the prankster senior to the unseen topper behind a closed door, each have a home town and a voice of their own. The model runs on an ordinary laptop CPU, slowly but well: roughly 20 seconds of computing per second of speech.</p>
+</section>
+
+<section id="colour">
+ <div class="read">
+  <h2>Ink or colour, the reader decides</h2>
+  <p>Every strip also comes in a colour edition, in flat, cheerful webcomic fills. The colour is laid <i>under</i> the original ink, never painted over it, so the linework is the same in both. The animated layers are coloured the same way, which means the same scripts play in either edition. A switch at the top of the site lets readers pick "Original" or "Colour", and it remembers their choice.</p>
+ </div>
+</section>
+
+<section id="loop">
+ <div class="read">
+  <h2>The human in the loop</h2>
+  <p>The machinery does the repetitive work, and the creator does the judging. Every strip went through the creator's review, and a lot of what makes the result feel right came from those notes:</p>
+  <ul>
+   <li><b>Words first.</b> The dialogue was corrected strip by strip, and the artwork was re-lettered to match, so voices and lettering say the same thing.</li>
+   <li><b>Small things, noticed.</b> The walker in strip 1 faces left, so he has to walk in from the right. Getting it wrong looked off at once.</li>
+   <li><b>A clear "no".</b> A new strip, number 21, was first drawn from scratch by code. It was rejected: the characters didn't look like themselves. It was rebuilt from cut-outs of the original line art, with character studies reviewed before composing. That rejection became the method's first rule.</li>
+  </ul>
+ </div>
+</section>
+</div>
+
+<div class="band" id="limits">
+ <div class="wrap two">
+  <div>
+   <h2>Honest limits</h2>
+   <p>Cut-out motion is a deliberate trade. It keeps the drawing and gives up the kind of life only redrawing can give.</p>
+  </div>
+  <ul class="limits">
+   <li><b>It is not full animation.</b> Parts slide, tilt, bob and scale. Nobody turns around or changes expression, and faces drawn from behind or off-panel can't talk.</li>
+   <li><b>Small faces are fiddly.</b> Tiny profile mouths are only a few pixels wide, and some had to be placed by judgement.</li>
+   <li><b>Voices need a real computer.</b> The voice model was run on the creator's laptop, not on the cloud machine that built everything else.</li>
+   <li><b>The plan is still a craft.</b> Choosing what moves, and when, is where the comedy lives. It is planned per strip and reviewed by a person.</li>
+  </ul>
+ </div>
+</div>
+
+<div class="wrap">
+<footer>
+ <p>The GIFs on this page are silent recordings of the site's own player, stepped frame by frame in a headless browser, with the original scan shown first for comparison. On the site, the same strips play with their voices.</p>
+ <p>The Institute of Idiosyncrasies by Amitabh Manu.</p>
+</footer>
+</div>
+<script>
+{
+ const b=document.getElementById('copy');
+ b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(document.getElementById('code').textContent)
+   .then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})
+   .catch(()=>{b.textContent='Copy not allowed here'});
+ });
+}
+</script>
+</body>
+</html>
