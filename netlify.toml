@@ -1,0 +1,10 @@
+# The site is the comics/ folder; the rest of the repo is source material.
+[build]
+  publish = "comics"
+  command = ""
+
+# Keep old links to /comics/ working.
+[[redirects]]
+  from = "/comics/*"
+  to = "/:splat"
+  status = 301
